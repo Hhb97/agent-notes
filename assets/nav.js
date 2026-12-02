@@ -53,7 +53,7 @@ window.NAV = [
     ]
   },
   {
-    id: 'knowledge', title: '上下文与知识', desc: '文档入库、向量检索、检索优化与记忆系统',
+    id: 'knowledge', title: '上下文与知识', desc: '文档入库、向量检索、检索优化、记忆系统与高并发优化',
     children: [
       {
         title: '知识入库', children: [
@@ -64,7 +64,8 @@ window.NAV = [
       {
         title: '检索与记忆', children: [
           { title: '检索优化：改写、混合检索与重排', path: 'knowledge/retrieval-advanced' },
-          { title: '记忆系统：短期、长期与遗忘', path: 'knowledge/memory-systems' }
+          { title: '记忆系统：短期、长期与遗忘', path: 'knowledge/memory-systems' },
+          { title: '会话记忆的高并发优化：隔离、缓存与一致性', path: 'knowledge/memory-at-scale' }
         ]
       }
     ]
