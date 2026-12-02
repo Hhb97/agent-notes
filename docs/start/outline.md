@@ -1,7 +1,7 @@
 ---
 level: 基础
 tags: [学习路线, 大纲, 入门, Agent, Spring AI, Python, 架构]
-summary: 整份笔记的完整大纲与阅读路线：五层结构、13 个分类、64 篇笔记各自解决什么问题，以及初学者最该先建立的五个基本判断。
+summary: 整份笔记的完整大纲与阅读路线：五层结构、14 个分类、70 篇笔记各自解决什么问题，以及初学者最该先建立的五个基本判断。
 ---
 
 # 学习大纲与路线
@@ -46,7 +46,7 @@ summary: 整份笔记的完整大纲与阅读路线：五层结构、13 个分�
 
 ## 二、完整大纲
 
-下表就是全站结构：**13 个分类、64 篇**。标 ★ 的适合作为入口。
+下表就是全站结构：**14 个分类、70 篇**。标 ★ 的适合作为入口。
 
 ### 0 · 从这里开始（2 篇）
 
@@ -177,6 +177,17 @@ summary: 整份笔记的完整大纲与阅读路线：五层结构、13 个分�
 | [Spring AI ↔ Python 概念映射](#/compare/mapping) | 同一个概念在两边叫什么，迁移时别带错习惯 |
 | [选型与上线检查清单](#/compare/checklist) | 按团队与场景选型；上线前逐条打勾 |
 
+### 13 · 进阶专题（6 篇）
+
+| 页面 | 解决什么问题 |
+| --- | --- |
+| [Agentic RAG：让模型决定检索什么、何时停](#/advanced/agentic-rag) | 多跳与歧义问题，把检索变成可控制、可评测的工具 |
+| [子代理与任务分解](#/advanced/subagents) | 编排器—工人：并行、隔离与失败传播 |
+| [A2A：Agent 之间的任务委托协议](#/advanced/a2a-protocol) | Agent Card / Task / Message 与跨 Agent 信任边界 |
+| [AG-UI：把 Agent 接进前端的事件流](#/advanced/ag-ui) | 流式输出、工具可视化、共享状态与人工确认 |
+| [轨迹级评测：不只看答案对不对](#/advanced/trajectory-eval) | 把工具序列、参数、状态与成本变成可断言对象 |
+| [程序化工具调用](#/advanced/programmatic-tools) | 工具多了怎么办：工具检索、动态暴露与代码式编排 |
+
 ## 三、三条读法
 
 | 你想做什么 | 怎么读 |
@@ -185,6 +196,7 @@ summary: 整份笔记的完整大纲与阅读路线：五层结构、13 个分�
 | **搞懂内部怎么实现** | [机制深入](#/internals/loop-state-machine) → [两条栈的机制](#/deep/spring-ai-internals) → [上下文编译器](#/internals/context-compiler) |
 | **照着搭项目** | [架构方法](#/blueprint/method) → [参考架构](#/blueprint/reference) → 按项目类型选客服 / 数据分析 / 长任务研究 → [落地路线](#/blueprint/delivery-roadmap) |
 | **只看生产系统长什么样** | [生产级 Agent 架构全景](#/deep/agent-architecture) → [架构与编排](#/deep/agent-workflow) → [案例](#/deep/case-kb-agent) → [评测门禁](#/deep/reliability-eval) |
+| **进阶**（已有项目经验） | [Agentic RAG](#/advanced/agentic-rag) → [子代理](#/advanced/subagents) → [A2A / AG-UI](#/advanced/ag-ui) → [轨迹评测](#/advanced/trajectory-eval) → [动态工具集](#/advanced/programmatic-tools) |
 
 > [!TIP] 别同时学两条栈
 > 概念还没稳就横向对比，容易把两边的名字记混。先吃透一条（Spring AI 或 Python），再用 [概念映射](#/compare/mapping) 对照，迁移成本很低。

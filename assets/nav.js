@@ -262,5 +262,24 @@ window.NAV = [
         ]
       }
     ]
+  },
+  {
+    id: 'advanced', title: '进阶专题', desc: 'Agentic RAG、子代理、A2A 与 AG-UI、轨迹评测与动态工具集',
+    children: [
+      {
+        title: '检索与协作', children: [
+          { title: 'Agentic RAG：让模型决定检索什么、何时停', path: 'advanced/agentic-rag' },
+          { title: '子代理与任务分解：编排器—工人模式', path: 'advanced/subagents' },
+          { title: 'A2A：Agent 之间的任务委托协议', path: 'advanced/a2a-protocol' }
+        ]
+      },
+      {
+        title: '交互与质量', children: [
+          { title: 'AG-UI：把 Agent 接进前端的事件流', path: 'advanced/ag-ui' },
+          { title: '轨迹级评测：不只看答案对不对', path: 'advanced/trajectory-eval' },
+          { title: '程序化工具调用：动态工具集与代码式编排', path: 'advanced/programmatic-tools' }
+        ]
+      }
+    ]
   }
 ];

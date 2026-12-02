@@ -52,7 +52,8 @@
     { title: '知识与工具', ids: ['knowledge', 'tools'] },
     { title: '技术栈', ids: ['springai', 'python', 'alibaba'] },
     { title: '工程与机制', ids: ['engineering', 'internals'] },
-    { title: '架构与落地', ids: ['deep', 'blueprint', 'compare'] }
+    { title: '架构与落地', ids: ['deep', 'blueprint', 'compare'] },
+    { title: '进阶专题', ids: ['advanced'] }
   ];
   (function buildTabs() {
     var byId = {}, used = {};
