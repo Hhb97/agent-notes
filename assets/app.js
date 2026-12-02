@@ -203,7 +203,58 @@
     return id;
   }
 
-  function transformCallouts(root) {
+  /* ================= 自测题掌握度（本地存储，1/3/7/14/30 天复习） ================= */
+  var PROGRESS_KEY = 'agent-notes-progress-v1';
+  var INTERVALS = [1, 3, 7, 14, 30];
+  var LEVEL_TEXT = ['生疏', '在学', '已掌握'];
+  var progress = {};
+
+  function loadProgress() {
+    try {
+      var raw = localStorage.getItem(PROGRESS_KEY);
+      progress = raw ? JSON.parse(raw) || {} : {};
+    } catch (e) { progress = {}; }
+  }
+  function saveProgress() {
+    try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress)); } catch (e) { /* 隐私模式下忽略 */ }
+  }
+  function dueAt(rec) { return rec && typeof rec.due === 'number' ? rec.due : 0; }
+  function isDue(rec) { return !!rec && dueAt(rec) <= Date.now(); }
+  function formatDue(rec) {
+    if (!rec) return '';
+    if (isDue(rec)) return '待复习';
+    var days = Math.max(1, Math.ceil((dueAt(rec) - Date.now()) / 86400000));
+    return days + ' 天后复习';
+  }
+  function applyAnswer(qid, kind) {
+    var old = progress[qid] || { level: 0, step: -1 };
+    var rec = { level: 0, step: -1, due: Date.now() + INTERVALS[0] * 86400000, ts: Date.now() };
+    if (kind === 'fuzzy') {
+      rec.level = 1; rec.step = 0; rec.due = Date.now() + INTERVALS[1] * 86400000;
+    } else if (kind === 'known') {
+      rec.level = 2; rec.step = old.level === 2 ? Math.min(INTERVALS.length - 1, old.step + 1) : 2;
+      rec.due = Date.now() + INTERVALS[rec.step] * 86400000;
+    }
+    progress[qid] = rec;
+    saveProgress();
+    syncQuestion(qid);
+    if (window.__renderReviewBox) window.__renderReviewBox();
+  }
+  function syncQuestion(qid) {
+    var q = document.querySelector('.qa[data-qid="' + qid + '"]');
+    if (!q) return;
+    var rec = progress[qid], tag = q.querySelector('.qa-state');
+    if (tag) {
+      tag.textContent = rec ? LEVEL_TEXT[rec.level] + ' · ' + formatDue(rec) : '';
+      tag.className = 'qa-state' + (rec ? ' lv-' + rec.level : '');
+    }
+    q.querySelectorAll('.qa-actions button').forEach(function (b) {
+      b.classList.toggle('active', !!rec && b.dataset.v === (rec.level === 2 ? 'known' : rec.level === 1 ? 'fuzzy' : 'again'));
+    });
+  }
+
+  function transformCallouts(root, path) {
+    var qIndex = 0;
     root.querySelectorAll('blockquote').forEach(function (bq) {
       var p = bq.firstElementChild;
       if (!p || p.tagName !== 'P') return;
@@ -214,12 +265,28 @@
       if (rest.trim()) p.innerHTML = rest; else p.remove();
 
       if (type === 'QUESTION') {
+        qIndex += 1;
+        var qid = (path || 'index') + '-' + qIndex;
         var d = document.createElement('details');
         d.className = 'qa';
-        d.innerHTML = '<summary><span class="q">Q</span><span class="qt">' + (title || '自测题') + '</span>' + ICON.chev + '</summary><div class="qa-body"></div>';
+        d.id = 'q-' + qIndex;
+        d.dataset.qid = qid;
+        d.innerHTML = '<summary><span class="q">Q</span><span class="qt">' + (title || '自测题') + '</span>' +
+          '<span class="qa-state"></span>' + ICON.chev + '</summary><div class="qa-body"></div>';
         var body = d.querySelector('.qa-body');
         while (bq.firstChild) body.appendChild(bq.firstChild);
+        var bar = document.createElement('div');
+        bar.className = 'qa-actions';
+        bar.innerHTML = '<span>这道题：</span>' +
+          '<button type="button" data-v="again">还要练</button>' +
+          '<button type="button" data-v="fuzzy">有印象</button>' +
+          '<button type="button" data-v="known">已掌握</button>';
+        bar.querySelectorAll('button').forEach(function (b) {
+          b.addEventListener('click', function () { applyAnswer(qid, b.dataset.v); });
+        });
+        body.appendChild(bar);
         bq.replaceWith(d);
+        syncQuestion(qid);
         return;
       }
       var def = CALLOUT[type] || CALLOUT.NOTE;
@@ -269,7 +336,7 @@
 
   function enhance(path) {
     fixStrong(content);
-    transformCallouts(content);
+    transformCallouts(content, path);
     content.querySelectorAll('table').forEach(function (t) {
       var w = document.createElement('div');
       w.className = 'table-wrap';
@@ -358,8 +425,66 @@
     $('crumbs').innerHTML = parts.join('<span class="sep">/</span>');
   }
 
+  /* ================= 首页：今日复习 ================= */
+  function renderReviewBox() {
+    var box = $('reviewBox');
+    if (!box) return;
+    window.__renderReviewBox = function () { renderReviewBox(); };
+    var due = [], learning = 0, mastered = 0;
+    Object.keys(progress).forEach(function (qid) {
+      var rec = progress[qid];
+      if (!rec) return;
+      if (rec.level === 2) mastered += 1;
+      else if (rec.level === 1) learning += 1;
+      if (isDue(rec)) due.push(qid);
+    });
+    due.sort(function (a, b) { return dueAt(progress[a]) - dueAt(progress[b]); });
+    var total = Object.keys(progress).length;
+    var head = '<div class="review-head"><b>今日复习</b><span>在学 ' + learning + ' · 已掌握 ' + mastered +
+      (total ? ' <button type="button" class="review-reset">重置进度</button>' : '') + '</span></div>';
+    if (!due.length) {
+      box.className = 'review-box';
+      box.innerHTML = head + '<p class="review-empty">' +
+        (Object.keys(progress).length
+          ? '今天没有到期的题。答完自测题时点一下掌握程度，系统会按 1 / 3 / 7 / 14 / 30 天安排下次复习。'
+          : '每篇末尾的自测题都可以标记「还要练 / 有印象 / 已掌握」，到期题目会自动汇总到这里。进度只保存在当前浏览器。') +
+        '</p>';
+      bindReset(box);
+      return;
+    }
+    var groups = {};
+    due.forEach(function (qid) {
+      var k = qid.lastIndexOf('-'), path = qid.slice(0, k), n = qid.slice(k + 1);
+      (groups[path] = groups[path] || []).push(n);
+    });
+    var list = Object.keys(groups).map(function (path) {
+      var p = byPath[path], name = p ? p.title : path;
+      return '<div class="review-group"><b>' + esc(name) + '</b>' + groups[path].map(function (n) {
+        return '<a href="#/' + path + '#q-' + n + '">第 ' + n + ' 题</a>';
+      }).join('') + '</div>';
+    }).join('');
+    box.className = 'review-box has-due';
+    box.innerHTML = head + '<p class="review-tip">有 ' + due.length + ' 道题到期，点开先自己答，再核对答案：</p>' + list;
+    bindReset(box);
+  }
+  function bindReset(box) {
+    var btn = box.querySelector('.review-reset');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      if (btn.dataset.armed !== '1') {
+        btn.dataset.armed = '1';
+        btn.textContent = '再点一次确认';
+        return;
+      }
+      progress = {};
+      saveProgress();
+      renderReviewBox();
+    });
+  }
+
   /* ================= 首页 ================= */
   function renderHome() {
+    renderReviewBox();
     var cats = $('home-cats');
     if (cats) {
       cats.className = 'cat-grid';
@@ -589,5 +714,6 @@
   $('menuBtn').addEventListener('click', function () { document.body.classList.toggle('nav-open'); });
   $('scrim').addEventListener('click', function () { document.body.classList.remove('nav-open'); });
 
+  loadProgress();
   route();
 })();
