@@ -232,6 +232,15 @@ result = await pipeline(Msg("user", "写一份 XX 调研报告"))
 | 要沙箱执行代码/浏览器 | 流程严格固定、强审批（状态图更合适） |
 | 团队是 Python 且要快速试新架构 | 团队是 Java（看 [SAA](#/alibaba/spring-ai-alibaba)） |
 
+## 深化：Actor 与 Runtime 的分工
+
+AgentScope 的两个核心概念解决的是不同问题：
+
+- **Actor** 负责隔离状态与消息，一个角色 own 一份上下文，避免多角色互相污染；
+- **Runtime** 负责调度、恢复与观测，决定什么时候唤醒哪个 Actor。
+
+中断（interrupt）要落在 Actor 的消息边界上，别在工具执行到一半时打断，否则状态难以对齐。评估时同时看任务完成度和对话成本，多 Actor 的成本很容易失控。
+
 ## 常见坑
 
 > [!WARNING] 六个高频坑
