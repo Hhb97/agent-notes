@@ -249,7 +249,7 @@ window.NAV = [
     ]
   },
   {
-    id: 'compare', title: '对照与选型', desc: '两条栈的概念映射、选型与上线检查',
+    id: 'compare', title: '对照与选型', desc: '两条栈的概念映射、选型三问与最小上线自检',
     children: [
       {
         title: '对照', children: [
