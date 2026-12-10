@@ -255,6 +255,58 @@ Nacos 的做法是把 MCP server 的元信息注册到配置中心，客户端�
 | 已有 Spring AI 项目想加编排 | 只引入 `graph-core` | 增量最小 |
 | 从零做，团队不熟 Spring | 先看 [Spring AI 全景](#/springai/overview) | 缺基础会一直卡在概念上 |
 
+## 例子：同一个助手，三层封装各写多少
+
+助手要做的事：查订单、查物流、算退款金额，带记忆。
+
+**只用 Spring AI（最底层）：**
+
+```java
+ChatClient client = builder
+    .defaultSystem(SYSTEM_PROMPT)
+    .defaultAdvisors(memoryAdvisor, ragAdvisor)
+    .defaultTools(orderTools, logisticsTools, refundTools)
+    .build();
+String answer = client.prompt().user(q).call().content();
+```
+
+循环由框架管，但「最多几轮」「超轮次怎么办」「中间状态要不要存」都要自己在外面包。
+
+**用 ReactAgent：**
+
+```java
+ReactAgent agent = ReactAgent.builder()
+    .chatClient(client)
+    .tools(allTools)
+    .maxIterations(6)
+    .build();
+```
+
+多拿到的是轮次上限、每轮的回调钩子、以及一个统一的中断点。**省掉的是那个你本来要手写的 while 循环**，大约三四十行。
+
+**用 Graph：**
+
+```java
+StateGraph graph = new StateGraph(stateSchema)
+    .addNode("classify", classifyNode)
+    .addNode("agent", reactAgentNode)       // ReactAgent 作为一个节点
+    .addNode("approve", humanApprovalNode)
+    .addConditionalEdges("agent", amountOver500, Map.of(
+        "yes", "approve", "no", END));
+```
+
+多拿到的是中断恢复、显式分支、以及「外层固定、内层自由」那个混合结构。代码量比上一层多，但它买到的是前面提过的那条硬约束：**合规检查在图上，模型绕不过去。**
+
+三层的选择判据：
+
+```text
+只有一个助手、流程简单                 → Spring AI 就够
+需要轮次控制与统一钩子                 → ReactAgent
+需要人工审批、中断恢复、或外层硬约束   → Graph
+```
+
+**注意第三层是把第二层包在里面用的**，不是替代。`reactAgentNode` 就是一个 ReactAgent——这也是这套分层设计里最值得注意的一点：三层可以叠着用，不必二选一。
+
 ## 深化：Skills 解决什么问题
 
 Agent Skills 的价值是把「什么时候用、怎么用」外置成按需加载的说明，避免所有技能常驻上下文。

@@ -152,6 +152,51 @@ summary: 把 Spring AI 与 Python 生态里同一件事的不同叫法按五层�
 2. **把提示词约束当权限控制**：`请谨慎` 不是鉴权，两边都必须把校验写进工具内部，见 [工具设计](#/tools/tool-design)。
 3. **把「换栈」当成「换原理」**：RAG 仍是先检索再拼提示词，MCP 仍是工具协议，评测仍要固定用例。
 
+## 例子：同一个功能，两套写法对照着看
+
+需求：带记忆的问答，再挂一个工具。
+
+**Python（以 Pydantic AI 为例）：**
+
+```python
+agent = Agent("qwen-plus", system_prompt="你是订单助手")
+
+@agent.tool_plain
+def query_order(order_id: str) -> dict:
+    """按订单号查询订单"""
+    return fetch(order_id)
+
+result = agent.run_sync(q, message_history=history)
+history = result.all_messages()
+```
+
+**Java（Spring AI）：**
+
+```java
+ChatClient client = builder
+    .defaultSystem("你是订单助手")
+    .defaultTools(new OrderTools())
+    .defaultAdvisors(new MessageChatMemoryAdvisor(chatMemory))
+    .build();
+String answer = client.prompt().user(q).call().content();
+```
+
+逐项对上：
+
+| 概念 | Python | Java |
+| --- | --- | --- |
+| 系统提示 | `system_prompt` | `.defaultSystem()` |
+| 工具注册 | 装饰器 | `@Tool` 注解 + `.defaultTools()` |
+| schema 生成 | 类型注解 | 方法签名 + 注解 |
+| 记忆 | 手动传 `message_history` | `MessageChatMemoryAdvisor` |
+| 横切逻辑 | 装饰器或中间件 | Advisor 链 |
+
+**最大的心智差异在记忆那一行。** Python 侧通常是「你自己拿着历史，每次传进去」——显式、可控，但也意味着多线程或多会话时要自己管。Java 侧是「Advisor 替你从 ChatMemory 里取」——省事，但第一次用的人常常不知道历史是从哪来的，调试时要先搞清楚 Advisor 链。
+
+**第二个差异是横切逻辑。** Python 的装饰器是函数级的，Java 的 Advisor 是链式环绕的——后者更像 AOP，顺序有意义（见 [ChatClient 与 Advisor](#/springai/chatclient)），前者更直接。
+
+**但最终发出去的 HTTP 请求是同一份。** 两边拼出来的 messages 数组、tools 数组，字段名和结构完全一致。所以真遇到对不上的问题，最可靠的排查方式是**两边各打印一次最终请求体，直接 diff** ——这比对着两套 API 文档猜快得多。
+
 ## 深化：映射表在哪三处会失效
 
 对照表在「角色」层面成立，但有三处两边的**语义**真的不同，照着表直接搬会出问题。

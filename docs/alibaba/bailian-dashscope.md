@@ -142,6 +142,50 @@ summary: 讲清百炼、DashScope、Qwen 三层的职责边界，OpenAI 兼容�
 
 从公网切到私网，最容易忘的两件事：**健康检查与超时配置**（内网链路的超时语义可能不同）、**日志里是否还在打印完整 prompt**（敏感数据会随日志流入日志平台）。
 
+## 例子：同一个调用，两种端点的代码与能拿到的东西
+
+**兼容端点**，用 OpenAI 的 SDK：
+
+```python
+client = OpenAI(base_url="https://.../compatible-mode/v1", api_key=KEY)
+resp = client.chat.completions.create(
+    model="qwen-plus",
+    messages=[...],
+    tools=[...],
+    temperature=0.2,
+)
+```
+
+现有代码一行不用改，换个 `base_url` 就跑起来了。
+
+**原生端点**，用对应的 SDK：
+
+```python
+resp = dashscope.Generation.call(
+    model="qwen-plus",
+    messages=[...],
+    tools=[...],
+    temperature=0.2,
+    enable_search=True,          # ← 兼容端点传不进来
+    result_format="message",
+)
+```
+
+差别就在 `enable_search` 这一行：它是平台侧的联网搜索能力，不在 OpenAI 的参数规范里，所以兼容端点没有位置放它。
+
+实际项目里会撞上这个差别的参数，大致是这几类：
+
+| 类型 | 举例 | 兼容端点能不能用 |
+| --- | --- | --- |
+| 通用参数 | temperature、max_tokens、tools | 能 |
+| 平台增强 | 联网搜索、内置插件 | 不能 |
+| 返回格式选项 | 某些 result_format 变体 | 部分 |
+| 新能力 | 平台刚上的特性，通常先出原生 | 要等 |
+
+最后一行是个长期因素：**新能力一般先在原生端点可用，过一段时间才同步到兼容层**。所以如果你的业务依赖「第一时间用上新特性」，兼容端点会一直慢半拍。
+
+**一个实际可行的折中**：业务代码走兼容端点，把「需要平台特有能力」的那一两个场景单独抽成一个服务，内部走原生。这样大部分代码保持可移植，特殊需求也满足了——而不是整个项目二选一，也不是到处混着写。
+
 ## 深化：端点选择的判断
 
 通用对话端点灵活但参数多，适合需要自己控制循环与工具的方案；应用层端点省事但黑盒，适合边界明确的场景。

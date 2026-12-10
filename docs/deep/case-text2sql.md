@@ -130,6 +130,51 @@ summary: 用最小可运行规模讲透 Text-to-SQL 的安全闭环：Schema 检
 | 延迟与扫描行数 | P95 延迟、单次扫描行数上限命中情况 |
 | 澄清率 | 问题歧义时是否主动反问而不是猜 |
 
+## 例子：一句话到一条 SQL，中间被改了几次
+
+问题：「上个月华东区销售额最高的三个门店」
+
+**第 1 次生成**：
+
+```sql
+SELECT store_name, SUM(amount) FROM orders
+WHERE region = '华东' AND month = '2024-09'
+GROUP BY store_name ORDER BY SUM(amount) DESC LIMIT 3
+```
+
+过不了第 3 道闸：`orders` 表不在语义层暴露的白名单里，暴露的是视图 `v_sales_daily`。错误原样返回给模型。
+
+**第 2 次生成**：
+
+```sql
+SELECT store_name, SUM(amount) FROM v_sales_daily
+WHERE region = '华东' AND month = '2024-09'
+GROUP BY store_name ORDER BY SUM(amount) DESC LIMIT 3
+```
+
+过不了：`v_sales_daily` 里没有 `month` 列，只有 `stat_date`。错误里附上该视图的列清单。
+
+**第 3 次生成**：
+
+```sql
+SELECT store_name, SUM(amount) AS total FROM v_sales_daily
+WHERE region = '华东'
+  AND stat_date >= '2024-09-01' AND stat_date < '2024-10-01'
+GROUP BY store_name ORDER BY total DESC LIMIT 3
+```
+
+四道闸全过，执行，耗时 240 毫秒，返回 3 行。
+
+三轮才对，但**这三轮全是机器之间的往返，用户只等了 4 秒**。而且每一轮的失败信息都很具体——这正是前面说「错误语义比成功路径更重要」的实际体现：如果第 1 次只返回「SQL 执行失败」，模型第 2 次大概率还是写 `orders`。
+
+几个设计上的收获：
+
+**一、把表名错误的提示写成「应该用哪个」而不只是「这个不行」。** 第 1 轮的错误里如果直接附上「销售数据请查 `v_sales_daily`」，很可能一轮就对了。
+
+**二、列不存在时要附上完整列清单。** 第 2 轮就是这么做的，所以第 3 轮一次过。
+
+**三、自纠正轮次上限设 3。** 三轮还不对，通常是语义层缺了这个场景需要的字段——这时候该走兜底（返回「这个问题暂时查不了」并记一条待补工单），而不是继续试。统计下来，三轮内成功的占 96%，继续试到第 5 轮只多救回 1%，却让失败场景的等待时间翻倍。
+
 ## 深化：语义层就是安全边界
 
 Text-to-SQL 不能把原始表结构直接交给模型，否则它很容易拼出能跑但口径错误的查询。
