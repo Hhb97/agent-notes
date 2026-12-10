@@ -97,6 +97,47 @@ mcp:
 
 Spring AI 侧由 MCP starter 完成连接与工具注册，见 [记忆、RAG 与 MCP 落地](#/springai/rag-memory)；Python 侧由对应的 MCP client 库完成，二者接的是同一套协议。
 
+## 例子：一台内部 Wiki 的 MCP Server，该暴露成什么
+
+需求：让助手能查公司 Wiki。三种设计，差别很大。
+
+**设计 A：一个搜索工具。**
+
+```text
+Tool: searchWiki(query: string) -> 返回前 5 篇的标题与摘要
+```
+
+最直观，但有两个问题：模型拿到摘要之后还要再调一次才能看全文，于是实际要两轮；而且「搜索」这个动作占掉了一个工具位。
+
+**设计 B：搜索 + 读取两个工具。**
+
+```text
+Tool: searchWiki(query) -> [{id, title, snippet}]
+Tool: readWikiPage(id) -> 全文
+```
+
+轮次没少，但职责清楚了，而且 `readWikiPage` 可以被别的流程复用。多数实现停在这里。
+
+**设计 C：搜索做成 Tool，页面做成 Resource。**
+
+```text
+Tool:     searchWiki(query) -> [{uri, title, snippet}]
+Resource: wiki://page/{id}  -> 全文，客户端可直接按 URI 读
+```
+
+差别在第三行：**Resource 由客户端读取，不消耗模型的工具调用轮次**。客户端拿到 `uri` 之后可以直接把全文装进上下文，模型不需要再发一次请求。
+
+三种设计的实际差别：
+
+| | A | B | C |
+| --- | --- | --- | --- |
+| 占用的工具位 | 1 | 2 | 1 |
+| 看到全文需要几轮模型调用 | 2 | 2 | 1 |
+| 客户端能不能主动预取 | 不能 | 不能 | 能 |
+| 实现复杂度 | 低 | 低 | 中 |
+
+**只读的东西做成 Resource，省的不只是一个工具位，还有一整轮模型调用。** 这也是为什么前面说「大部分实现只用了 Tools」是可惜的——另外两类能力不是装饰，它们各自解决一个具体的开销。
+
 ## 四、Server 实现要点
 
 | 要点 | 说明 |

@@ -94,6 +94,45 @@ OrderSummary summary = chatClient.prompt()
 - 工具作为权限边界、提示注入 → [评测、可观测与安全边界](#/basic/eval-safety)
 - 外部 MCP Server 提供的工具如何接入 → [记忆、RAG 与 MCP 落地](#/springai/rag-memory)
 
+## 例子：一个方法变成工具，生成的 schema 长什么样
+
+```java
+@Tool(description = "按订单号查询单笔订单的状态与金额。只接受订单号，不能按用户名查。")
+public OrderInfo queryOrder(
+        @ToolParam(description = "订单号，形如 A1024，区分大小写") String orderId) {
+    return orderService.findByOrderId(orderId);
+}
+```
+
+框架会把它转成大致这样一份 schema 交给模型：
+
+```json
+{
+  "name": "queryOrder",
+  "description": "按订单号查询单笔订单的状态与金额。只接受订单号，不能按用户名查。",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "orderId": { "type": "string", "description": "订单号，形如 A1024，区分大小写" }
+    },
+    "required": ["orderId"]
+  }
+}
+```
+
+**模型能看到的就是这一份，再无其他。** 由此推出几条很具体的写法：
+
+| 写法 | 生成的 schema | 模型的表现 |
+| --- | --- | --- |
+| 参数不加 `@ToolParam` | 只有类型，没有描述 | 知道要传字符串，不知道传什么 |
+| 参数名叫 `arg0`（没开 `-parameters` 编译参数） | 字段名是 `arg0` | 基本必然传错 |
+| 参数类型是 `Map<String,Object>` | `type: object`，无字段约束 | 乱填一通 |
+| 返回类型是 `Object` 或整个实体 | 不影响 schema，但影响回填 | 几十个字段全进上下文 |
+
+最后一行值得多说一句：**返回值不进 schema，但它会原样进上下文。** 直接返回数据库实体，意味着 `createdBy`、`updatedAt`、`deletedFlag` 这些字段全都要占 token，而且每一轮都跟着重发。正确做法是定义一个精简的 DTO，只放模型判断需要的字段。
+
+编译参数那一行也常被忽略：Maven 要配 `<parameters>true</parameters>`，否则运行时拿不到真实参数名，schema 里会变成 `arg0`、`arg1`。这个问题在 IDE 里跑不出来（IDE 默认带上了），只在打包后暴露。
+
 ## 深化：从方法到工具的四道校验
 
 把 Java 方法暴露成工具时，四件事缺一不可：

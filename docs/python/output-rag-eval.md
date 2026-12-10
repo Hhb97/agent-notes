@@ -90,6 +90,46 @@ cases = [
 - 模型调用用替身（mock / fake）做单测，避免每次测试都真实扣费。
 - 流式输出、异步调用与超时是三块独立议题，先跑通同步路径再逐个加。
 
+## 例子：三十行跑完一次评测
+
+不需要评测平台，一个 CSV 加三十行就能跑起来：
+
+```python
+import csv, json
+
+rows = list(csv.DictReader(open("cases.csv", encoding="utf-8")))
+passed = 0
+
+for r in rows:
+    out = agent.run(r["question"])                  # 被测系统
+    hit_doc = r["expect_doc"] in [c.doc for c in out.citations]
+    hit_key = all(k in out.text for k in r["expect_keys"].split("|"))
+    ok = hit_doc and hit_key
+    passed += ok
+    print(f'{"PASS" if ok else "FAIL"}  {r["id"]}  {r["question"][:20]}')
+
+print(f"{passed}/{len(rows)}")
+```
+
+`cases.csv` 长这样：
+
+```text
+id,question,expect_keys,expect_doc
+1,拆封后能退吗,不支持|七天,售后政策v3
+2,运费谁出,买家承担,售后政策v3
+3,公司有几个创始人,,            ← 库里没有，expect_keys 为空
+```
+
+第 3 行是关键的一类：**期望要点留空，表示「它应该说不知道」**。判定逻辑要相应改一下——`expect_keys` 为空时，检查输出里有没有「没有找到」「无法确认」之类的措辞。
+
+这三十行能回答的问题已经不少：
+
+- 改了提示词之后，通过率是涨了还是掉了
+- 换了 embedding 模型，哪几条原来能过的现在挂了
+- 加了重排之后，第 7 条那个一直召回不到的问题解决了没有
+
+它回答不了的是「答案质量好不好」——那需要人工或者模型裁判。但**在有裁判之前，先把这套「能不能复现」的东西跑起来**，收益比直接上裁判大得多：裁判本身也需要一组已知答案来校准，而那组答案就是这个 CSV。
+
 ## 深化：三段之间用同一份数据串起来
 
 结构化输出、检索和评测不是三块独立代码，应该用同一份样本串起来：

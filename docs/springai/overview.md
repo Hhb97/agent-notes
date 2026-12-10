@@ -124,6 +124,47 @@ spring:
 <figcaption>图 2：右边那一列，才是换厂商真正的工作量</figcaption>
 </figure>
 
+## 例子：一个最小可用的配置，各层分别出现在哪
+
+一个能跑的 Spring AI 服务，配置和代码分别落在哪一层：
+
+```yaml
+spring:
+  ai:
+    openai:                      # 最底层：具体厂商
+      base-url: ${AI_BASE_URL}
+      api-key: ${AI_API_KEY}
+      chat:
+        options:
+          model: ${AI_MODEL}     # 中间层：模型选项
+          temperature: 0.2
+```
+
+```java
+// 上层：业务代码只认 ChatClient，不认厂商
+@Bean
+ChatClient chatClient(ChatClient.Builder builder, VectorStore store) {
+    return builder
+        .defaultSystem("你是订单助手")
+        .defaultAdvisors(
+            new MessageChatMemoryAdvisor(chatMemory),   // 先装历史
+            new QuestionAnswerAdvisor(store))           // 再做检索
+        .build();
+}
+```
+
+三层的分界线很清楚：
+
+| 层 | 这里有什么 | 换厂商时 |
+| --- | --- | --- |
+| 配置文件 | 地址、密钥、模型名 | 全改 |
+| Bean 装配 | Advisor 顺序、系统提示 | 不动 |
+| 业务代码 | `chatClient.prompt().user(q).call()` | 不动 |
+
+**换厂商时只有第一层变**——这是抽象层的价值所在。但注意第二层那个 `temperature: 0.2`：它虽然写在配置里，换厂商后不一定还合适，因为不同模型在同一个温度下的发散程度不同。
+
+还有一个容易踩的点：上面那两个 Advisor 的顺序不能换。记忆在前、检索在后，这样检索才能看到「它多少钱」里的「它」指的是什么。这一点在 [ChatClient 与 Advisor](#/springai/chatclient) 里有专门的对比图。
+
 ## 深化：抽象层级的选择
 
 Spring AI 的抽象是分层的，选错层级会写出很多没必要的代码：

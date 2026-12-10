@@ -97,6 +97,52 @@ result = await Runner.run(agent, "订单 A-1001 到哪了？")
 | 调接口、执行动作 | Pydantic AI / Agents SDK + 工具 |
 | 长流程、审批、恢复 | [LangGraph](#/python/langgraph) |
 
+## 例子：三个框架写同一个工具，差别在哪
+
+工具：按订单号查订单，返回状态和金额。
+
+**Pydantic AI** —— 类型定义即契约：
+
+```python
+class OrderInfo(BaseModel):
+    status: str
+    amount: float
+
+@agent.tool_plain
+def query_order(order_id: str) -> OrderInfo:
+    """按订单号查询订单状态与金额。只接受订单号。"""
+    return OrderInfo(**fetch(order_id))
+```
+
+schema 从类型注解和 docstring 自动生成，返回值也会被校验。**写错类型在运行前就能发现**，这是它的核心取向。
+
+**OpenAI Agents SDK** —— 原语少，组合清楚：
+
+```python
+@function_tool
+def query_order(order_id: str) -> dict:
+    """按订单号查询订单状态与金额。只接受订单号。"""
+    return fetch(order_id)
+
+agent = Agent(name="订单助手", tools=[query_order], handoffs=[refund_agent])
+```
+
+多出来的是 `handoffs`——把任务交给另一个 Agent 是它的一等公民，这在前两个框架里要自己拼。
+
+**LlamaIndex** —— 检索是中心：
+
+```python
+tool = QueryEngineTool.from_defaults(
+    query_engine=index.as_query_engine(),
+    description="查询订单知识库")
+```
+
+它更习惯的表达是「把一个检索引擎包装成工具」，而不是「把一个函数包装成工具」。如果你的系统主体是检索，这个取向省事；如果主体是业务 API，就有点别扭。
+
+三者的共同点是：**工具函数本身的代码一行都没省**。省掉的是 schema 的手工同步，而这正是前面图里说的那个最容易出错的环节。
+
+**选型可以简化成一句话：类型安全优先选第一个，多 Agent 协作选第二个，主体是检索选第三个。** 三个都不特别契合时，手写循环通常比勉强套一个框架更顺手。
+
 ## 五、三者的共同边界
 
 - **都替代不了工具设计**：描述、参数、鉴权、幂等仍由你负责，见 [核心循环与工具调用](#/basic/loop)。

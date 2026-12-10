@@ -110,6 +110,42 @@ summary: 把 LangGraph 的四个核心词（State、Node、Edge、Checkpointer�
 > [!WARNING] 别把「用图」当成目标
 > 节点、边、reducer、检查点都是真实概念，简单任务上图往往只增加代码量与理解成本。**当且仅当你需要显式状态、恢复或人工审批时，它才划算。**
 
+## 例子：一个需要人工审批的退款流程
+
+用图编排表达「查订单 → 判断金额 → 超过 500 元要人审 → 执行退款」：
+
+```python
+def check(state):                       # 节点：判断
+    return {"amount": query_amount(state["order_id"])}
+
+def need_approval(state):               # 条件边：决定走哪条
+    return "approve" if state["amount"] > 500 else "refund"
+
+graph.add_node("check", check)
+graph.add_node("refund", do_refund)
+graph.add_conditional_edges("check", need_approval,
+                            {"approve": "approve", "refund": "refund"})
+graph.add_node("approve", lambda s: s)  # 空节点，靠中断停在这里
+graph.compile(checkpointer=saver, interrupt_before=["approve"])
+```
+
+关键在最后一行的 `interrupt_before`。执行到 `approve` 节点之前，图会**停住并把状态写进检查点**，然后返回。这时候：
+
+```text
+进程可以退出、机器可以重启、可以过一天
+审批人在后台点「同意」之后：
+  graph.invoke(None, config={"configurable": {"thread_id": "..."}})
+图从 approve 节点继续往下走
+```
+
+这件事用普通的 `while` 循环做不到——不是做不了审批，是做不到「**进程不用一直挂着等**」。手写循环要等审批，只能让这个请求阻塞着，或者自己实现一套状态存储和恢复逻辑，而那套逻辑就是检查点。
+
+值得注意的三个细节：
+
+- **`thread_id` 是恢复的钥匙。** 它标识一次具体的执行，丢了就找不回现场。它应该和业务上的某个 ID（比如工单号）绑定。
+- **状态要能序列化。** 节点里往 state 里塞了一个数据库连接对象，检查点就存不下去。state 里只放数据。
+- **恢复时传 `None` 而不是新输入。** 传了新输入会被当成新的一次执行，而不是继续之前那次。
+
 ## 深化：reducer 与 superstep 的坑
 
 图的表达能力来自两个机制，也最容易在这里出错：

@@ -127,6 +127,50 @@ def query_order_status(order_id: str) -> str:
 - **工具结果要精简**：返回整张表、整份原始报文，会迅速吃满上下文窗口，还增加提示注入面。
 - **失败要显式标记**：工具抛异常时，把「失败 + 原因」写进结果消息，让模型决定重试或说明不知道；不要静默忽略。
 
+## 例子：给这个循环加上三个停止条件
+
+前面那个循环只有一个 `for step in range(MAX_STEPS)`。生产里至少还要两条：
+
+```python
+import time
+
+MAX_STEPS, MAX_SECONDS, MAX_COST = 8, 60, 0.5
+start, cost = time.time(), 0.0
+seen = []                                   # 记录每轮的工具调用签名
+
+for step in range(MAX_STEPS):
+    if time.time() - start > MAX_SECONDS:
+        raise TimeoutError("超时，转人工")
+    if cost > MAX_COST:
+        raise RuntimeError("超预算，转人工")
+
+    resp = call_model(messages, tools)
+    cost += estimate_cost(resp.usage)
+
+    if not resp.tool_calls:
+        return resp.text
+
+    sig = [(c.name, c.arguments) for c in resp.tool_calls]
+    if len(seen) >= 2 and sig == seen[-1] == seen[-2]:
+        raise RuntimeError("连续三轮重复同一调用，无进展")   # 第三条
+    seen.append(sig)
+    ...
+```
+
+三条各自挡住一类失败：
+
+| 条件 | 挡住什么 | 不加会怎样 |
+| --- | --- | --- |
+| 最大轮次 | 来回打转 | 八轮变八十轮，用户早走了 |
+| 最大耗时 | 某一次工具调用卡住 | 轮次没超，但已经等了五分钟 |
+| **无进展检测** | **同一个调用反复重试** | 轮次和耗时都没超，但在原地踏步 |
+
+第三条最常被漏掉，也最容易遇到。典型场景：工具返回了一个模型看不懂的错误（比如一串堆栈），模型判断「可能是参数问题」，改一个无关紧要的字段又调一次，拿到同样的错误，再改……直到轮次耗尽。
+
+**它的代价是把「八轮之后失败」变成「两轮之后失败」**，省下的不只是钱，还有用户等待的时间。而实现只要几行：把每轮的 `(工具名, 参数)` 存下来比一比。
+
+顺带说一句 `MAX_COST`：`estimate_cost` 不需要很准，按 token 数乘个单价就行。它的作用不是精确计费，是在某次异常导致上下文暴涨时及时刹车。
+
 ## 四、什么时候该换框架
 
 | 出现了这个信号 | 说明你需要 |
