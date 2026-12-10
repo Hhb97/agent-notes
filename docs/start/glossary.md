@@ -69,6 +69,51 @@ summary: 把 Agent 学习中最常遇到的一组名词一次性对齐，并说�
 > [!NOTE] 关于版本
 > 这些术语在 Spring AI 与 Python 框架里往往有不同叫法，对照表见 [Spring AI ↔ Python 概念映射](#/compare/mapping)。具体类名与配置项以所用版本的官方文档为准。
 
+<figure class="fig">
+<svg viewBox="0 0 760 274" class="dg" role="img" aria-label="图 2：常见术语在一次请求流程中各自出现的位置">
+<text class="th" x="380" y="28" text-anchor="middle">同一次请求里，这些词分别出现在哪一步</text>
+<rect class="b1" x="24" y="60" width="130" height="36" rx="8"/>
+<text class="ts" x="89" y="78" text-anchor="middle" dominant-baseline="middle">提问</text>
+<line class="l" x1="154" y1="78" x2="168" y2="78" marker-end="url(#arr)"/>
+<rect class="b2" x="170" y="60" width="130" height="36" rx="8"/>
+<text class="ts" x="235" y="78" text-anchor="middle" dominant-baseline="middle">检索</text>
+<line class="l" x1="300" y1="78" x2="314" y2="78" marker-end="url(#arr)"/>
+<rect class="b3" x="316" y="60" width="130" height="36" rx="8"/>
+<text class="ts" x="381" y="78" text-anchor="middle" dominant-baseline="middle">拼提示词</text>
+<line class="l" x1="446" y1="78" x2="460" y2="78" marker-end="url(#arr)"/>
+<rect class="b5" x="462" y="60" width="130" height="36" rx="8"/>
+<text class="ts" x="527" y="78" text-anchor="middle" dominant-baseline="middle">模型推理</text>
+<line class="l" x1="592" y1="78" x2="606" y2="78" marker-end="url(#arr)"/>
+<rect class="b4" x="608" y="60" width="130" height="36" rx="8"/>
+<text class="ts" x="673" y="78" text-anchor="middle" dominant-baseline="middle">工具调用</text>
+<rect class="bg" x="24" y="100" width="130" height="74" rx="8"/>
+<text class="ts" x="89" y="120" text-anchor="middle">user message</text>
+<text class="ts" x="89" y="142" text-anchor="middle">token</text>
+<text class="ts" x="89" y="162" text-anchor="middle">分词后的单位</text>
+<rect class="bg" x="170" y="100" width="130" height="74" rx="8"/>
+<text class="ts" x="235" y="120" text-anchor="middle">embedding</text>
+<text class="ts" x="235" y="142" text-anchor="middle">向量库</text>
+<text class="ts" x="235" y="162" text-anchor="middle">按相似度召回</text>
+<rect class="bg" x="316" y="100" width="130" height="74" rx="8"/>
+<text class="ts" x="381" y="120" text-anchor="middle">prompt</text>
+<text class="ts" x="381" y="142" text-anchor="middle">context window</text>
+<text class="ts" x="381" y="162" text-anchor="middle">塞得下多少</text>
+<rect class="bg" x="462" y="100" width="130" height="74" rx="8"/>
+<text class="ts" x="527" y="120" text-anchor="middle">temperature</text>
+<text class="ts" x="527" y="142" text-anchor="middle">采样</text>
+<text class="ts" x="527" y="162" text-anchor="middle">同样输入不同输出</text>
+<rect class="bg" x="608" y="100" width="130" height="74" rx="8"/>
+<text class="ts" x="673" y="120" text-anchor="middle">tool call</text>
+<text class="ts" x="673" y="142" text-anchor="middle">function calling</text>
+<text class="ts" x="673" y="162" text-anchor="middle">模型请求，你执行</text>
+<text class="ta" x="380" y="206" text-anchor="middle">术语不是一张清单，它们各自属于流程里的一个位置</text>
+<rect class="bg" x="40" y="220" width="680" height="46" rx="9"/>
+<text class="ts" x="380" y="238" text-anchor="middle" dominant-baseline="middle">不确定一个词是什么，先问它出现在这条线的哪一段</text>
+<text class="ts" x="380" y="258" text-anchor="middle" dominant-baseline="middle">大部分「概念混淆」，其实是把两个不同阶段的词放在一起比</text>
+</svg>
+<figcaption>图 2：把词挂回它所在的那一步，大半的混淆就消失了</figcaption>
+</figure>
+
 ## 三、环境准备
 
 | 方向 | 需要什么 | 说明 |

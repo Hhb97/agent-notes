@@ -100,6 +100,28 @@ Spring AI 侧对应 `.entity(...)`，Python 侧对应 `output_type` + Pydantic�
 > [!TIP] 区分两种失败
 > 「格式不合法」是解析层问题，「字段值不合业务约束」是语义层问题。两者的重试提示词应该不同。
 
+<figure class="fig">
+<svg viewBox="0 0 760 314" class="dg" role="img" aria-label="图 2：四级结构化约束的可靠性与代价递增">
+<text class="th" x="380" y="28" text-anchor="middle">四级约束，越往下越可靠也越贵</text>
+<rect class="b1" x="40" y="62" width="190" height="34" rx="8"/>
+<text class="ts" x="135" y="79" text-anchor="middle" dominant-baseline="middle">① 提示里要求 JSON</text>
+<text class="ta" x="250" y="84">最便宜，也最不可靠</text>
+<rect class="b2" x="40" y="108" width="190" height="34" rx="8"/>
+<text class="ts" x="135" y="125" text-anchor="middle" dominant-baseline="middle">② 带 schema 的接口</text>
+<text class="ta" x="250" y="130">多数模型支持，覆盖大部分场景</text>
+<rect class="b3" x="40" y="154" width="190" height="34" rx="8"/>
+<text class="ts" x="135" y="171" text-anchor="middle" dominant-baseline="middle">③ 解析失败就重试</text>
+<text class="ta" x="250" y="176">兜住偶发，但要限次数和退避</text>
+<rect class="b5" x="40" y="200" width="190" height="34" rx="8"/>
+<text class="ts" x="135" y="217" text-anchor="middle" dominant-baseline="middle">④ 约束解码</text>
+<text class="ta" x="250" y="222">几乎不会出格式错，但要模型侧支持</text>
+<text class="ta" x="380" y="258" text-anchor="middle">大多数项目停在第二级就够，第四级留给真的不能出错的场景</text>
+<rect class="bg" x="40" y="272" width="680" height="34" rx="9"/>
+<text class="ts" x="380" y="289" text-anchor="middle" dominant-baseline="middle">别跳过第三级：再好的约束也会遇到超长输出被截断这种情况</text>
+</svg>
+<figcaption>图 2：四级不是四选一，第三级是另外三级共同的兜底</figcaption>
+</figure>
+
 ## 常见坑
 
 1. **手工 `json.loads` 模型输出**：格式漂移就崩，应升级到 schema + 类型映射。

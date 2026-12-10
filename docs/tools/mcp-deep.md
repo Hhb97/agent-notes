@@ -50,6 +50,32 @@ summary: 深入 MCP 协议：tools / resources / prompts 三类能力、初始�
 > [!TIP] 别把所有东西都做成 tool
 > 只读的、需要被反复引用的数据更适合作为 resource；固定流程的指令适合 prompt。混在一起会让工具清单膨胀，见 [工具设计原则](#/tools/tool-design)。
 
+<figure class="fig">
+<svg viewBox="0 0 760 284" class="dg" role="img" aria-label="图 2：MCP 三类能力与各自的触发方">
+<text class="th" x="380" y="28" text-anchor="middle">MCP 的三类能力，触发方不一样</text>
+<rect class="bg" x="27" y="56" width="226" height="130" rx="10"/>
+<text class="th" x="140" y="78" text-anchor="middle">Tools</text>
+<text class="ts" x="140" y="106" text-anchor="middle">模型主动请求调用</text>
+<text class="ts" x="140" y="128" text-anchor="middle">有副作用，要鉴权</text>
+<text class="ta" x="140" y="160" text-anchor="middle">触发方：模型</text>
+<rect class="bg" x="267" y="56" width="226" height="130" rx="10"/>
+<text class="th" x="380" y="78" text-anchor="middle">Resources</text>
+<text class="ts" x="380" y="106" text-anchor="middle">按 URI 读取的只读数据</text>
+<text class="ts" x="380" y="128" text-anchor="middle">像文件系统一样列和读</text>
+<text class="ta" x="380" y="160" text-anchor="middle">触发方：客户端</text>
+<rect class="bg" x="507" y="56" width="226" height="130" rx="10"/>
+<text class="th" x="620" y="78" text-anchor="middle">Prompts</text>
+<text class="ts" x="620" y="106" text-anchor="middle">预置的提示词模板</text>
+<text class="ts" x="620" y="128" text-anchor="middle">带参数，供用户挑选</text>
+<text class="ta" x="620" y="160" text-anchor="middle">触发方：用户</text>
+<text class="ta" x="380" y="216" text-anchor="middle">大部分实现只用了 Tools，另外两类其实能省掉很多工具</text>
+<rect class="bg" x="40" y="230" width="680" height="46" rx="9"/>
+<text class="ts" x="380" y="248" text-anchor="middle" dominant-baseline="middle">只读数据做成 Resource 比做成 Tool 好：不占工具位，也不用鉴权</text>
+<text class="ts" x="380" y="268" text-anchor="middle" dominant-baseline="middle">工具一多模型就选不准，能搬走的就别留在 Tools 里</text>
+</svg>
+<figcaption>图 2：三类能力对应三个发起方，这一点决定了该把什么放哪</figcaption>
+</figure>
+
 ## 三、传输方式
 
 | 方式 | 怎么连 | 适合 | 注意 |

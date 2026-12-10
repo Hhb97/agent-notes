@@ -86,6 +86,43 @@ summary: 用「一次问答 vs Agent」的对照讲清 Agent 到底多做了什�
 > [!WARNING] 多智能体别急着上
 > 「多个 Agent 分工」听起来很酷，但每个额外 Agent 都意味着更多轮模型调用、更多 token、更难排查的错误。**大多数看起来需要多 Agent 的任务，其实是一个工具设计良好的单 Agent。**
 
+<figure class="fig">
+<svg viewBox="0 0 760 280" class="dg" role="img" aria-label="图 2：工作流由代码决定下一步，Agent 由模型决定下一步">
+<text class="th" x="380" y="28" text-anchor="middle">区别只有一条：下一步由谁决定</text>
+<rect class="bg" x="30" y="52" width="330" height="150" rx="10"/>
+<text class="th" x="195" y="74" text-anchor="middle">工作流</text>
+<rect class="b1" x="55" y="96" width="80" height="30" rx="7"/>
+<text class="ts" x="95" y="111" text-anchor="middle" dominant-baseline="middle">步骤 A</text>
+<line class="l" x1="135" y1="111" x2="153" y2="111" marker-end="url(#arr)"/>
+<rect class="b1" x="155" y="96" width="80" height="30" rx="7"/>
+<text class="ts" x="195" y="111" text-anchor="middle" dominant-baseline="middle">步骤 B</text>
+<line class="l" x1="235" y1="111" x2="253" y2="111" marker-end="url(#arr)"/>
+<rect class="b1" x="255" y="96" width="80" height="30" rx="7"/>
+<text class="ts" x="295" y="111" text-anchor="middle" dominant-baseline="middle">步骤 C</text>
+<text class="ts" x="195" y="160" text-anchor="middle">路线写死在代码里</text>
+<text class="ts" x="195" y="184" text-anchor="middle">可预测、可测试、便宜</text>
+<rect class="bg" x="400" y="52" width="330" height="150" rx="10"/>
+<text class="th" x="565" y="74" text-anchor="middle">Agent</text>
+<rect class="b2" x="425" y="96" width="90" height="30" rx="7"/>
+<text class="ts" x="470" y="111" text-anchor="middle" dominant-baseline="middle">模型</text>
+<line class="la" x1="515" y1="111" x2="556" y2="96" marker-end="url(#arr-a)"/>
+<line class="la" x1="515" y1="111" x2="556" y2="120" marker-end="url(#arr-a)"/>
+<line class="la" x1="515" y1="111" x2="556" y2="144" marker-end="url(#arr-a)"/>
+<rect class="b3" x="560" y="86" width="130" height="20" rx="5"/>
+<text class="ts" x="625" y="96" text-anchor="middle" dominant-baseline="middle">工具 A</text>
+<rect class="b3" x="560" y="110" width="130" height="20" rx="5"/>
+<text class="ts" x="625" y="120" text-anchor="middle" dominant-baseline="middle">工具 B</text>
+<rect class="b3" x="560" y="134" width="130" height="20" rx="5"/>
+<text class="ts" x="625" y="144" text-anchor="middle" dominant-baseline="middle">工具 C</text>
+<text class="ts" x="565" y="168" text-anchor="middle">每一步由模型现场决定</text>
+<text class="ts" x="565" y="190" text-anchor="middle">灵活，但不可预测、更贵</text>
+<text class="ta" x="380" y="224" text-anchor="middle">不确定该走哪条路，才需要 Agent；路线固定就别用</text>
+<rect class="bg" x="40" y="238" width="680" height="34" rx="9"/>
+<text class="ts" x="380" y="255" text-anchor="middle" dominant-baseline="middle">很多「Agent 项目」做不下去，是因为它本来就该是一条工作流</text>
+</svg>
+<figcaption>图 2：画得出固定箭头的，就不该交给模型去决定</figcaption>
+</figure>
+
 ## 深化：判断要不要 Agent 的两个问题
 
 做方案评审时，先用两个问题把范围框住：

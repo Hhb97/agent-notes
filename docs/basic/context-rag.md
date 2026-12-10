@@ -92,6 +92,31 @@ RAG 效果差时，先量「该出现的片段有没有被检索到」，再看�
 > [!TIP] 别把历史原文反复重发
 > 每轮都把整段对话贴进提示词，成本和噪声同时上升。压缩成「已决定的事 + 待办 + 关键约束」通常更稳。
 
+<figure class="fig">
+<svg viewBox="0 0 760 272" class="dg" role="img" aria-label="图 2：上下文窗口里系统提示、检索片段与对话历史三者的生命周期">
+<text class="th" x="380" y="28" text-anchor="middle">上下文窗口里装着三种东西，别混着管</text>
+<rect class="bg" x="40" y="56" width="680" height="120" rx="10"/>
+<text class="ts" x="60" y="76" dominant-baseline="middle">一次请求的上下文窗口</text>
+<rect class="b1" x="60" y="90" width="180" height="70" rx="8"/>
+<text class="ts" x="150" y="110" text-anchor="middle" dominant-baseline="middle">系统提示</text>
+<text class="ts" x="150" y="132" text-anchor="middle" dominant-baseline="middle">每次都一样</text>
+<text class="ts" x="150" y="152" text-anchor="middle" dominant-baseline="middle">生命周期：永久</text>
+<rect class="b2" x="260" y="90" width="220" height="70" rx="8"/>
+<text class="ts" x="370" y="110" text-anchor="middle" dominant-baseline="middle">检索片段</text>
+<text class="ts" x="370" y="132" text-anchor="middle" dominant-baseline="middle">每次按问题现查</text>
+<text class="ts" x="370" y="152" text-anchor="middle" dominant-baseline="middle">生命周期：只活这一轮</text>
+<rect class="b3" x="500" y="90" width="200" height="70" rx="8"/>
+<text class="ts" x="600" y="110" text-anchor="middle" dominant-baseline="middle">对话历史</text>
+<text class="ts" x="600" y="132" text-anchor="middle" dominant-baseline="middle">随轮次不断增长</text>
+<text class="ts" x="600" y="152" text-anchor="middle" dominant-baseline="middle">生命周期：整个会话</text>
+<text class="ta" x="380" y="204" text-anchor="middle">三者抢同一个预算，涨得最快的是最后一个</text>
+<rect class="bg" x="40" y="218" width="680" height="46" rx="9"/>
+<text class="ts" x="380" y="236" text-anchor="middle" dominant-baseline="middle">检索片段是临时拼进去的，不该被当成记忆留在历史里</text>
+<text class="ts" x="380" y="256" text-anchor="middle" dominant-baseline="middle">历史要压缩或摘要，否则几轮之后就把检索片段挤出去了</text>
+</svg>
+<figcaption>图 2：同一个窗口里的三块，寿命和该不该留完全不同</figcaption>
+</figure>
+
 ## 常见坑
 
 > [!WARNING] 五个高频问题

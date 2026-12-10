@@ -71,6 +71,34 @@ Spring AI 侧可结合 Micrometer 观测能力，Python 侧多数框架自带 tr
 > - **成本与失控**：最大轮次、超时、单次预算；超限时明确报错或转人工，不要静默继续。
 > - **密钥**：API Key 放环境变量或密钥管理服务，日志里脱敏，绝不提交到仓库。
 
+<figure class="fig">
+<svg viewBox="0 0 760 282" class="dg" role="img" aria-label="图 2：外部文本进入上下文的三条路径与真正能拦住的位置">
+<text class="th" x="380" y="28" text-anchor="middle">外部文本有三条路进上下文</text>
+<rect class="b4" x="40" y="62" width="160" height="30" rx="7"/>
+<text class="ts" x="120" y="77" text-anchor="middle" dominant-baseline="middle">网页内容</text>
+<rect class="b4" x="40" y="100" width="160" height="30" rx="7"/>
+<text class="ts" x="120" y="115" text-anchor="middle" dominant-baseline="middle">用户上传的文档</text>
+<rect class="b4" x="40" y="138" width="160" height="30" rx="7"/>
+<text class="ts" x="120" y="153" text-anchor="middle" dominant-baseline="middle">工具返回结果</text>
+<line class="la" x1="200" y1="77" x2="266" y2="100" marker-end="url(#arr-a)"/>
+<line class="la" x1="200" y1="115" x2="266" y2="112" marker-end="url(#arr-a)"/>
+<line class="la" x1="200" y1="153" x2="266" y2="124" marker-end="url(#arr-a)"/>
+<rect class="b1" x="270" y="90" width="160" height="44" rx="8"/>
+<text class="ts" x="350" y="105" text-anchor="middle" dominant-baseline="middle">上下文</text>
+<text class="ts" x="350" y="123" text-anchor="middle" dominant-baseline="middle">模型看到的一切</text>
+<line class="l" x1="430" y1="112" x2="466" y2="112" marker-end="url(#arr)"/>
+<rect class="b2" x="470" y="90" width="250" height="44" rx="8"/>
+<text class="ts" x="595" y="105" text-anchor="middle" dominant-baseline="middle">模型照着做</text>
+<text class="ts" x="595" y="123" text-anchor="middle" dominant-baseline="middle">它分不清指令和数据</text>
+<text class="ta" x="380" y="196" text-anchor="middle">拦不住「分不清」，只能拦住「做得了」</text>
+<rect class="bg" x="40" y="210" width="680" height="64" rx="9"/>
+<text class="ts" x="380" y="228" text-anchor="middle" dominant-baseline="middle">防线不在输入侧，在工具侧：写操作要确认，权限要最小化</text>
+<text class="ts" x="380" y="248" text-anchor="middle" dominant-baseline="middle">外部内容进来时标注来源，并在系统提示里声明它们是数据不是指令</text>
+<text class="ts" x="380" y="266" text-anchor="middle" dominant-baseline="middle">这两条都做了也只是降低概率，不要承诺「已经防住注入」</text>
+</svg>
+<figcaption>图 2：三条路都通向同一个地方，所以要守的是出口不是入口</figcaption>
+</figure>
+
 ## 五、最小安全清单
 
 | 检查 | 为什么 |

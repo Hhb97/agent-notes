@@ -70,6 +70,28 @@ raise RuntimeError("超过最大轮次，请人工介入")
 - **描述就是文档**。工具名、用途说明、每个参数的含义，构成模型看到的全部信息。`query(x)` 这种写法几乎必然导致乱传参数。
 - **工具即权限边界**。模型能「请求」调用，但你的代码才决定「是否允许」。鉴权、参数校验、幂等控制都要写在工具内部，见 [评测、可观测与安全边界](#/basic/eval-safety)。
 
+<figure class="fig">
+<svg viewBox="0 0 760 272" class="dg" role="img" aria-label="图 2：消息列表随轮次增长，每一轮都要重发全部内容">
+<text class="th" x="380" y="28" text-anchor="middle">每多一轮，整个列表都要重发一次</text>
+<text class="ts" x="24" y="73" dominant-baseline="middle">第 1 轮</text>
+<rect class="b1" x="170" y="60" width="34" height="26" rx="4"/>
+<text class="ts" x="212" y="73" dominant-baseline="middle">2 条 · 300 token</text>
+<text class="ts" x="24" y="109" dominant-baseline="middle">第 2 轮</text>
+<rect class="b2" x="170" y="96" width="103" height="26" rx="4"/>
+<text class="ts" x="281" y="109" dominant-baseline="middle">4 条 · 900 token</text>
+<text class="ts" x="24" y="145" dominant-baseline="middle">第 3 轮</text>
+<rect class="b3" x="170" y="132" width="194" height="26" rx="4"/>
+<text class="ts" x="372" y="145" dominant-baseline="middle">6 条 · 1700 token</text>
+<text class="ts" x="24" y="181" dominant-baseline="middle">第 6 轮</text>
+<rect class="b4" x="170" y="168" width="480" height="26" rx="4"/>
+<text class="ts" x="410" y="181" text-anchor="middle" dominant-baseline="middle">12 条 · 4200 token</text>
+<text class="ta" x="380" y="216" text-anchor="middle">token 成本按轮次累加，注意力也在被稀释</text>
+<rect class="bg" x="40" y="230" width="680" height="34" rx="9"/>
+<text class="ts" x="380" y="247" text-anchor="middle" dominant-baseline="middle">把工具结果整段回灌的代价，是后面每一轮都要再付一次</text>
+</svg>
+<figcaption>图 2：第 6 轮那条长条，里面装的还是第 1 轮那两条消息</figcaption>
+</figure>
+
 ## 三、好工具和坏工具
 
 | | 差的做法 | 好的做法 |

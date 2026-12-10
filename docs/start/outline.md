@@ -201,6 +201,26 @@ summary: 整份笔记的完整大纲与阅读路线：五层结构、14 个分�
 > [!TIP] 别同时学两条栈
 > 概念还没稳就横向对比，容易把两边的名字记混。先吃透一条（Spring AI 或 Python），再用 [概念映射](#/compare/mapping) 对照，迁移成本很低。
 
+<figure class="fig">
+<svg viewBox="0 0 760 282" class="dg" role="img" aria-label="图 2：三类读者各自的阅读路径">
+<text class="th" x="380" y="28" text-anchor="middle">三种人，三条不同的读法</text>
+<rect class="b1" x="40" y="62" width="170" height="38" rx="8"/>
+<text class="ts" x="125" y="81" text-anchor="middle" dominant-baseline="middle">只想快速上手</text>
+<text class="ta" x="230" y="86">基础 → Python 最小循环 → 一个案例</text>
+<rect class="b2" x="40" y="108" width="170" height="38" rx="8"/>
+<text class="ts" x="125" y="127" text-anchor="middle" dominant-baseline="middle">要在 Java 栈落地</text>
+<text class="ta" x="230" y="132">基础 → Spring AI → 阿里生态 → 工程化</text>
+<rect class="b3" x="40" y="154" width="170" height="38" rx="8"/>
+<text class="ts" x="125" y="173" text-anchor="middle" dominant-baseline="middle">要做架构选型</text>
+<text class="ta" x="230" y="178">对照与选型 → 深入原理 → 蓝图与方法</text>
+<text class="ta" x="380" y="214" text-anchor="middle">三条路都从「基础」出发，但之后几乎不重叠</text>
+<rect class="bg" x="40" y="228" width="680" height="46" rx="9"/>
+<text class="ts" x="380" y="246" text-anchor="middle" dominant-baseline="middle">按顺序通读七十篇不是好办法，挑一条路走完再回头补</text>
+<text class="ts" x="380" y="266" text-anchor="middle" dominant-baseline="middle">每条路大约十来篇，足够把一类问题从头讲到能动手</text>
+</svg>
+<figcaption>图 2：先选一条路，比从第一篇开始读有用得多</figcaption>
+</figure>
+
 ## 四、总纲：先记住这五句
 
 1. **Agent = 大模型 + 工具 + 循环 + 状态**。模型负责「想」，工具负责「做」，循环负责「接着做」，状态负责「记得做过什么」。

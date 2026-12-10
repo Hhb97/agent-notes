@@ -114,6 +114,31 @@ few-shot 例子要包含反例。只给正面例子，模型容易学到「总�
 > [!NOTE] 提示词越长不一定越强
 > 每多一段说明，都可能与其他段落产生冲突。先精简，再用评测决定是否补充。
 
+<figure class="fig">
+<svg viewBox="0 0 760 272" class="dg" role="img" aria-label="图 2：一个共享的提示词模板被多个场景复用，改动会同时影响全部">
+<text class="th" x="380" y="28" text-anchor="middle">提示词是共享代码，改一句影响所有调用方</text>
+<rect class="b4" x="290" y="62" width="180" height="40" rx="8"/>
+<text class="ts" x="380" y="82" text-anchor="middle" dominant-baseline="middle">系统提示模板</text>
+<line class="la" x1="340" y1="102" x2="118" y2="136" marker-end="url(#arr-a)"/>
+<line class="la" x1="360" y1="102" x2="293" y2="136" marker-end="url(#arr-a)"/>
+<line class="la" x1="400" y1="102" x2="468" y2="136" marker-end="url(#arr-a)"/>
+<line class="la" x1="420" y1="102" x2="643" y2="136" marker-end="url(#arr-a)"/>
+<rect class="b1" x="38" y="140" width="160" height="36" rx="8"/>
+<text class="ts" x="118" y="158" text-anchor="middle" dominant-baseline="middle">售前咨询</text>
+<rect class="b1" x="213" y="140" width="160" height="36" rx="8"/>
+<text class="ts" x="293" y="158" text-anchor="middle" dominant-baseline="middle">退换货</text>
+<rect class="b1" x="388" y="140" width="160" height="36" rx="8"/>
+<text class="ts" x="468" y="158" text-anchor="middle" dominant-baseline="middle">发票问题</text>
+<rect class="b1" x="563" y="140" width="160" height="36" rx="8"/>
+<text class="ts" x="643" y="158" text-anchor="middle" dominant-baseline="middle">投诉处理</text>
+<text class="ta" x="380" y="204" text-anchor="middle">为了修好「退换货」里的一句措辞，把另外三个场景改坏了</text>
+<rect class="bg" x="40" y="218" width="680" height="46" rx="9"/>
+<text class="ts" x="380" y="236" text-anchor="middle" dominant-baseline="middle">所以提示词要入库、要版本化，改动要跑一遍回归用例</text>
+<text class="ts" x="380" y="256" text-anchor="middle" dominant-baseline="middle">没有用例集的提示词调优，本质上是在盲改一份共享配置</text>
+</svg>
+<figcaption>图 2：它没有编译器，也没有类型检查，只有你那套用例</figcaption>
+</figure>
+
 ## 常见坑
 
 1. **把提示词当万能开关**：权限、预算、幂等必须代码实现。

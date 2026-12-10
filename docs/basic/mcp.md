@@ -77,6 +77,36 @@ mcp:
           args: ["-y", "some-mcp-server", "./docs"]
 ```
 
+<figure class="fig">
+<svg viewBox="0 0 760 292" class="dg" role="img" aria-label="图 2：stdio 本地连接与 HTTP 远程连接的边界差异">
+<text class="th" x="380" y="28" text-anchor="middle">两种连接方式，边界完全不同</text>
+<rect class="bg" x="30" y="52" width="330" height="160" rx="10"/>
+<text class="th" x="195" y="74" text-anchor="middle">stdio：本地子进程</text>
+<rect class="b1" x="60" y="96" width="110" height="30" rx="7"/>
+<text class="ts" x="115" y="111" text-anchor="middle" dominant-baseline="middle">客户端</text>
+<line class="l" x1="170" y1="111" x2="198" y2="111" marker-end="url(#arr)"/>
+<rect class="b2" x="200" y="96" width="130" height="30" rx="7"/>
+<text class="ts" x="265" y="111" text-anchor="middle" dominant-baseline="middle">服务器子进程</text>
+<text class="ts" x="195" y="146" text-anchor="middle">父子进程，管道通信</text>
+<text class="ts" x="195" y="168" text-anchor="middle">天然单客户端，无需鉴权</text>
+<text class="ts" x="195" y="190" text-anchor="middle">能读到本机文件和环境变量</text>
+<rect class="bg" x="400" y="52" width="330" height="160" rx="10"/>
+<text class="th" x="565" y="74" text-anchor="middle">HTTP：远程服务</text>
+<rect class="b1" x="430" y="96" width="110" height="30" rx="7"/>
+<text class="ts" x="485" y="111" text-anchor="middle" dominant-baseline="middle">客户端</text>
+<line class="l" x1="540" y1="111" x2="568" y2="111" marker-end="url(#arr)"/>
+<rect class="b3" x="570" y="96" width="130" height="30" rx="7"/>
+<text class="ts" x="635" y="111" text-anchor="middle" dominant-baseline="middle">远程服务器</text>
+<text class="ts" x="565" y="146" text-anchor="middle">跨网络，多客户端共享</text>
+<text class="ts" x="565" y="168" text-anchor="middle">必须自己做鉴权和限流</text>
+<text class="ts" x="565" y="190" text-anchor="middle">要考虑超时、重试、多租户</text>
+<text class="ta" x="380" y="236" text-anchor="middle">本地那套的安全假设，搬到远程就全不成立了</text>
+<rect class="bg" x="40" y="250" width="680" height="34" rx="9"/>
+<text class="ts" x="380" y="267" text-anchor="middle" dominant-baseline="middle">选 stdio 还是 HTTP，决定的不是性能，是你要不要自己做权限</text>
+</svg>
+<figcaption>图 2：同一个 MCP 服务器，换个连接方式就换了一套威胁模型</figcaption>
+</figure>
+
 ## 四、安全边界
 
 > [!CAUTION] 接入外部 MCP Server 前必须想清楚

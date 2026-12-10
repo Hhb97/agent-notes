@@ -99,6 +99,26 @@ summary: 把工具当成「给模型看的 API」来设计：粒度、命名与�
 > [!TIP] 写给模型看的描述
 > 工具描述要说清「什么时候该用、什么时候不该用」，而不是复述实现细节。
 
+<figure class="fig">
+<svg viewBox="0 0 760 282" class="dg" role="img" aria-label="图 2：三类工具错误对应模型该采取的不同动作">
+<text class="th" x="380" y="28" text-anchor="middle">三类错误，模型该做的事完全不同</text>
+<rect class="b2" x="40" y="62" width="180" height="38" rx="8"/>
+<text class="ts" x="130" y="81" text-anchor="middle" dominant-baseline="middle">可重试</text>
+<text class="ta" x="240" y="86">超时、限流，原样再试一次就行</text>
+<rect class="b3" x="40" y="108" width="180" height="38" rx="8"/>
+<text class="ts" x="130" y="127" text-anchor="middle" dominant-baseline="middle">参数错</text>
+<text class="ta" x="240" y="132">缺字段、格式不对，改参数重调</text>
+<rect class="b4" x="40" y="154" width="180" height="38" rx="8"/>
+<text class="ts" x="130" y="173" text-anchor="middle" dominant-baseline="middle">不可恢复</text>
+<text class="ta" x="240" y="178">没权限、数据不存在，别再试了</text>
+<text class="ta" x="380" y="214" text-anchor="middle">只返回一句「调用失败」，模型只能在这三种里瞎猜</text>
+<rect class="bg" x="40" y="228" width="680" height="46" rx="9"/>
+<text class="ts" x="380" y="246" text-anchor="middle" dominant-baseline="middle">所以错误返回要带一个明确的类别字段，而不只是一段文字</text>
+<text class="ts" x="380" y="266" text-anchor="middle" dominant-baseline="middle">这比把成功路径的返回设计得多漂亮，都更影响最终表现</text>
+</svg>
+<figcaption>图 2：失败路径的信息量，决定了模型能不能自己走出来</figcaption>
+</figure>
+
 ## 常见坑
 
 1. **描述空着**：模型乱选工具或编造参数，是最常见的失败原因。

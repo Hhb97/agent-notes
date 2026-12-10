@@ -98,6 +98,27 @@ summary: 从能力、上下文、工具调用、延迟、成本与可部署性�
 > [!TIP] 路由要有「升级出口」
 > 小模型输出置信度低、校验失败或工具调用报错时，直接升级到强模型，不要在同一档里反复重试。
 
+<figure class="fig">
+<svg viewBox="0 0 760 282" class="dg" role="img" aria-label="图 2：三种模型使用策略的月成本与质量对比">
+<text class="th" x="380" y="28" text-anchor="middle">分级路由省的是什么：把账算出来</text>
+<text class="ts" x="24" y="77" dominant-baseline="middle">全用大模型</text>
+<rect class="b4" x="170" y="62" width="480" height="30" rx="5"/>
+<text class="ts" x="410" y="77" text-anchor="middle" dominant-baseline="middle">月成本 100%，质量达标</text>
+<text class="ts" x="24" y="115" dominant-baseline="middle">全用小模型</text>
+<rect class="b2" x="170" y="100" width="60" height="30" rx="5"/>
+<text class="ts" x="240" y="115" dominant-baseline="middle">月成本 12%，但有 15% 的请求答不好</text>
+<text class="ts" x="24" y="153" dominant-baseline="middle">分级路由</text>
+<rect class="b3" x="170" y="138" width="130" height="30" rx="5"/>
+<text class="ts" x="310" y="153" dominant-baseline="middle">月成本 27%，质量接近全大模型</text>
+<text class="ta" x="380" y="196" text-anchor="middle">关键假设：八成请求其实是简单的，小模型就能答对</text>
+<rect class="bg" x="40" y="210" width="680" height="64" rx="9"/>
+<text class="ts" x="380" y="228" text-anchor="middle" dominant-baseline="middle">这个「八成」要靠评测量出来，不能拍脑袋</text>
+<text class="ts" x="380" y="248" text-anchor="middle" dominant-baseline="middle">量不出来的时候，分级路由只是把质量问题换成了成本问题</text>
+<text class="ts" x="380" y="266" text-anchor="middle" dominant-baseline="middle">所以顺序是：先有评测集，再谈路由</text>
+</svg>
+<figcaption>图 2：路由省下的钱，等于那八成请求降级带来的差价</figcaption>
+</figure>
+
 ## 常见坑
 
 1. **只看通用榜单**：不看工具调用稳定性，Agent 上线后频繁失败。

@@ -58,6 +58,28 @@ summary: 讲清工具执行层作为唯一权限边界要做的六件事，以�
 
 **沙箱的输出也要当数据**：执行结果里可能夹带指令文本，回填前做精简与结构化，见 [提示词工程](#/llm/prompt-engineering)。
 
+<figure class="fig">
+<svg viewBox="0 0 760 302" class="dg" role="img" aria-label="图 2：四种沙箱形态的隔离强度与各自挡得住的风险">
+<text class="th" x="380" y="28" text-anchor="middle">隔离强度与代价，选一个够用的</text>
+<rect class="b4" x="40" y="62" width="180" height="34" rx="8"/>
+<text class="ts" x="130" y="79" text-anchor="middle" dominant-baseline="middle">同进程执行</text>
+<text class="ta" x="240" y="84">几乎没有隔离，只适合可信代码</text>
+<rect class="b3" x="40" y="104" width="180" height="34" rx="8"/>
+<text class="ts" x="130" y="121" text-anchor="middle" dominant-baseline="middle">独立子进程</text>
+<text class="ta" x="240" y="126">挡得住崩溃，挡不住读本机文件</text>
+<rect class="b2" x="40" y="146" width="180" height="34" rx="8"/>
+<text class="ts" x="130" y="163" text-anchor="middle" dominant-baseline="middle">容器</text>
+<text class="ta" x="240" y="168">挡住文件和网络，但共享内核</text>
+<rect class="b1" x="40" y="188" width="180" height="34" rx="8"/>
+<text class="ts" x="130" y="205" text-anchor="middle" dominant-baseline="middle">微虚机</text>
+<text class="ta" x="240" y="210">内核也隔离，启动慢、成本高</text>
+<text class="ta" x="380" y="246" text-anchor="middle">先问要挡什么：误删文件、跑满 CPU、还是内核提权</text>
+<rect class="bg" x="40" y="260" width="680" height="34" rx="9"/>
+<text class="ts" x="380" y="277" text-anchor="middle" dominant-baseline="middle">超时和资源上限是四种形态都要配的，它和隔离强度无关</text>
+</svg>
+<figcaption>图 2：隔离强度按威胁选，不是越强越好</figcaption>
+</figure>
+
 ## 三、外部系统集成模式
 
 | 形态 | 适合 | 注意 |

@@ -51,6 +51,30 @@ summary: 用「预测下一个词」这一条原理解释大模型的行为：to
 > [!NOTE] 训练与推理的区别（了解即可）
 > 预训练阶段模型从海量文本里学「下一个词最可能是什么」；后续对齐训练让它更会遵循指令、更符合人类偏好。**推理时参数不变**——所以 RAG 只是把资料临时拼进输入，并没有「教会」模型什么，见 [上下文、记忆与 RAG](#/basic/context-rag)。
 
+<figure class="fig">
+<svg viewBox="0 0 760 258" class="dg" role="img" aria-label="图 2：同样的内容放在上下文窗口不同位置，被真正用上的概率不同">
+<text class="th" x="380" y="28" text-anchor="middle">同样一句话，放在窗口的不同位置，效果不一样</text>
+<rect class="b2" x="60" y="70" width="128" height="40" rx="6"/>
+<text class="ts" x="124" y="84" text-anchor="middle" dominant-baseline="middle">开头</text>
+<text class="ts" x="124" y="100" text-anchor="middle" dominant-baseline="middle">系统提示放这</text>
+<rect class="b3" x="188" y="70" width="128" height="40" rx="6"/>
+<rect class="b4" x="316" y="70" width="128" height="40" rx="6"/>
+<text class="ts" x="380" y="84" text-anchor="middle" dominant-baseline="middle">中间</text>
+<text class="ts" x="380" y="100" text-anchor="middle" dominant-baseline="middle">最容易被忽略</text>
+<rect class="b3" x="444" y="70" width="128" height="40" rx="6"/>
+<rect class="b2" x="572" y="70" width="128" height="40" rx="6"/>
+<text class="ts" x="636" y="84" text-anchor="middle" dominant-baseline="middle">结尾</text>
+<text class="ts" x="636" y="100" text-anchor="middle" dominant-baseline="middle">问题放这</text>
+<text class="ts" x="380" y="134" text-anchor="middle">这是经验规律，不同模型程度不同，但方向一致</text>
+<text class="ta" x="380" y="170" text-anchor="middle">所以：系统提示放最前，真正的问题放最后</text>
+<rect class="bg" x="40" y="186" width="680" height="64" rx="9"/>
+<text class="ts" x="380" y="204" text-anchor="middle" dominant-baseline="middle">一份塞满的长上下文，中间那几千 token 很可能白付了钱</text>
+<text class="ts" x="380" y="224" text-anchor="middle" dominant-baseline="middle">与其把所有文档都塞进去，不如先检索出最相关的那几段</text>
+<text class="ts" x="380" y="242" text-anchor="middle" dominant-baseline="middle">这也是 RAG 比「长上下文硬塞」更划算的原因之一</text>
+</svg>
+<figcaption>图 2：窗口能装下，不等于装进去的都会被用上</figcaption>
+</figure>
+
 ## 三、幻觉从哪来
 
 模型被要求「无论如何在给定上下文后继续输出」。当上下文里没有依据、或依据互相矛盾时，它仍会给出一个**语言上最流畅**的续写——这就是幻觉。
