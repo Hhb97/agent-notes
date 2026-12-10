@@ -106,6 +106,30 @@ public interface AdvisorLike {
 > [!TIP] 稳定性优先于表达力
 > 输出类型字段少、含义明确；复杂结构拆成多次调用。类型校验保证的是**格式**，不是事实正确，业务校验仍要做，见 [工具调用与结构化输出](#/springai/tools)。
 
+<figure class="fig">
+<svg viewBox="0 0 760 272" class="dg" role="img" aria-label="图 2：结构化输出在框架内部的三步以及各步的典型失败">
+<text class="th" x="380" y="28" text-anchor="middle">「返回一个对象」在框架内部是三步</text>
+<rect class="b1" x="30" y="62" width="210" height="48" rx="8"/>
+<text class="ts" x="135" y="80" text-anchor="middle" dominant-baseline="middle">① 把类转成 schema</text>
+<text class="ts" x="135" y="98" text-anchor="middle" dominant-baseline="middle">拼进提示词</text>
+<line class="l" x1="240" y1="86" x2="258" y2="86" marker-end="url(#arr)"/>
+<rect class="b2" x="260" y="62" width="210" height="48" rx="8"/>
+<text class="ts" x="365" y="80" text-anchor="middle" dominant-baseline="middle">② 调模型</text>
+<text class="ts" x="365" y="98" text-anchor="middle" dominant-baseline="middle">拿回一段文本</text>
+<line class="l" x1="470" y1="86" x2="488" y2="86" marker-end="url(#arr)"/>
+<rect class="b3" x="490" y="62" width="230" height="48" rx="8"/>
+<text class="ts" x="605" y="80" text-anchor="middle" dominant-baseline="middle">③ 反序列化成对象</text>
+<text class="ts" x="605" y="98" text-anchor="middle" dominant-baseline="middle">失败就抛异常</text>
+<rect class="bg" x="40" y="128" width="680" height="100" rx="9"/>
+<text class="th" x="380" y="148" text-anchor="middle">三步各自的典型失败</text>
+<text class="ts" x="380" y="172" text-anchor="middle">第一步：类里有框架不认识的类型，生成的 schema 不完整</text>
+<text class="ts" x="380" y="194" text-anchor="middle">第二步：模型输出被截断，或者外面多包了一层代码块</text>
+<text class="ts" x="380" y="216" text-anchor="middle">第三步：字段名大小写、日期格式对不上，解析直接失败</text>
+<text class="ta" x="380" y="256" text-anchor="middle">报「转换失败」时先看是哪一步，三步的改法完全不同</text>
+</svg>
+<figcaption>图 2：同一个异常信息，背后可能是三种完全不同的原因</figcaption>
+</figure>
+
 ## 五、关键参数与观测
 
 | 参数 / 配置 | 作用 | 建议 |

@@ -138,6 +138,29 @@ summary: 把 Agent 项目从 POC 推到生产的完整路线：五个阶段的�
 > [!NOTE] 阶段不是靠时间推进的
 > 门禁指标没达标就别进下一阶段，否则后面所有问题都会混在一起。
 
+<figure class="fig">
+<svg viewBox="0 0 760 300" class="dg" role="img" aria-label="图 2：五个交付阶段各自的退出条件">
+<text class="th" x="380" y="28" text-anchor="middle">阶段的价值在退出条件，不在排期</text>
+<rect class="b1" x="40" y="62" width="150" height="34" rx="8"/>
+<text class="ts" x="115" y="79" text-anchor="middle" dominant-baseline="middle">① 验证可行</text>
+<text class="ta" x="210" y="84">一条链路能端到端跑通</text>
+<rect class="b2" x="40" y="104" width="150" height="34" rx="8"/>
+<text class="ts" x="115" y="121" text-anchor="middle" dominant-baseline="middle">② 建评测集</text>
+<text class="ta" x="210" y="126">有五十条带标注的真实问题</text>
+<rect class="b3" x="40" y="146" width="150" height="34" rx="8"/>
+<text class="ts" x="115" y="163" text-anchor="middle" dominant-baseline="middle">③ 小范围试用</text>
+<text class="ta" x="210" y="168">内部用两周，坏案例回流进评测集</text>
+<rect class="b5" x="40" y="188" width="150" height="34" rx="8"/>
+<text class="ts" x="115" y="205" text-anchor="middle" dominant-baseline="middle">④ 灰度放量</text>
+<text class="ta" x="210" y="210">核心指标不劣于现有方案</text>
+<rect class="b4" x="40" y="230" width="150" height="34" rx="8"/>
+<text class="ts" x="115" y="247" text-anchor="middle" dominant-baseline="middle">⑤ 全量与运维</text>
+<text class="ta" x="210" y="252">有 SLO、有值班、有回滚预案</text>
+<text class="ta" x="380" y="288" text-anchor="middle">每条退出条件都要能被验证，而不是「感觉差不多了」</text>
+</svg>
+<figcaption>图 2：排期可以滑，退出条件不能降——降了下一阶段必然返工</figcaption>
+</figure>
+
 ## 常见坑
 
 1. **跳过阶段退出条件**：POC 还没证明闭环就跑去做平台，沉没成本极高；每个阶段先写清「什么算通过」。

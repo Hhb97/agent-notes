@@ -106,6 +106,27 @@ Baseline(version, metrics_json, case_set_hash, created_at)
 > [!TIP] 先分层归因再谈提升
 > Recall 低是检索问题、工具选错是 schema / 描述问题、答案错但依据齐是生成问题。把所有指标压成一个总分，就失去了定位能力，见 [测试策略](#/engineering/testing)。
 
+<figure class="fig">
+<svg viewBox="0 0 760 274" class="dg" role="img" aria-label="图 2：被测版本未变而裁判模型升级导致分数变化">
+<text class="th" x="380" y="28" text-anchor="middle">分数变了，先确认不是裁判自己变了</text>
+<rect class="bg" x="40" y="56" width="320" height="110" rx="10"/>
+<text class="th" x="200" y="78" text-anchor="middle">上周</text>
+<text class="ts" x="200" y="106" text-anchor="middle">被测版本 v3</text>
+<text class="ts" x="200" y="128" text-anchor="middle">裁判模型 2024-08</text>
+<text class="ta" x="200" y="152" text-anchor="middle">得分 0.81</text>
+<rect class="bg" x="400" y="56" width="320" height="110" rx="10"/>
+<text class="th" x="560" y="78" text-anchor="middle">本周</text>
+<text class="ts" x="560" y="106" text-anchor="middle">被测版本 v3，一个字没改</text>
+<text class="ts" x="560" y="128" text-anchor="middle">裁判模型自动升级了</text>
+<text class="ta" x="560" y="152" text-anchor="middle">得分 0.74</text>
+<text class="ta" x="380" y="196" text-anchor="middle">被测的东西没动，分数掉了 7 个点</text>
+<rect class="bg" x="40" y="210" width="680" height="56" rx="9"/>
+<text class="ts" x="380" y="228" text-anchor="middle" dominant-baseline="middle">裁判模型要锁版本，升级要当成一次变更来评审</text>
+<text class="ts" x="380" y="250" text-anchor="middle" dominant-baseline="middle">再配一组人工标过分的黄金样本，用来校准裁判本身</text>
+</svg>
+<figcaption>图 2：没有黄金样本，就分不清是被测的退步还是裁判变严了</figcaption>
+</figure>
+
 ## 六、门禁规则示例
 
 ```text

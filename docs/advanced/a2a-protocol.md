@@ -1,6 +1,6 @@
 ---
 level: 深入
-tags: [A2A, Agent卡片, 任务委托, 互操作, 协议, 子代理]
+tags: [A2A, Agent 卡片, 任务委托, 互操作, 协议, 子代理]
 summary: A2A 用 Agent Card、Task、Message 三个原语解决 Agent 之间的发现与委托；讲清一次跨 Agent 委托的时序、长任务状态机与信任边界。
 ---
 
@@ -107,6 +107,28 @@ A2A 的任务是有状态的，接收方通过 SSE 或 webhook 推送状态变�
 
 > [!TIP] 用同一份契约测所有外部 Agent
 > 把身份、能力、权限、错误处理写成一组固定用例，接入任何新 Agent 前先跑一遍。
+
+<figure class="fig">
+<svg viewBox="0 0 760 282" class="dg" role="img" aria-label="图 2：A2A 协议定义了什么与没有定义什么">
+<text class="th" x="380" y="28" text-anchor="middle">协议解决了「能连上」，没解决「该不该信」</text>
+<rect class="bg" x="30" y="52" width="330" height="150" rx="10"/>
+<text class="th" x="195" y="74" text-anchor="middle">协议定义了</text>
+<text class="ts" x="195" y="104" text-anchor="middle">怎么发现对方的能力</text>
+<text class="ts" x="195" y="128" text-anchor="middle">怎么发起和跟踪一个任务</text>
+<text class="ts" x="195" y="152" text-anchor="middle">消息与状态的格式</text>
+<text class="ta" x="195" y="180" text-anchor="middle">这些是互通问题</text>
+<rect class="bg" x="400" y="52" width="330" height="150" rx="10"/>
+<text class="th" x="565" y="74" text-anchor="middle">协议没定义</text>
+<text class="ts" x="565" y="104" text-anchor="middle">对方该不该被信任</text>
+<text class="ts" x="565" y="128" text-anchor="middle">它能代表谁去做事</text>
+<text class="ts" x="565" y="152" text-anchor="middle">出了错算谁的</text>
+<text class="ta" x="565" y="180" text-anchor="middle">这些要自己定</text>
+<text class="ta" x="380" y="226" text-anchor="middle">跨团队、跨公司的委托，难的从来不是消息格式</text>
+<rect class="bg" x="40" y="240" width="680" height="34" rx="9"/>
+<text class="ts" x="380" y="257" text-anchor="middle" dominant-baseline="middle">所以落地第一件事是定授权模型，而不是先把协议跑通</text>
+</svg>
+<figcaption>图 2：右边那一列没定清楚，左边跑得再顺也不敢上生产</figcaption>
+</figure>
 
 ## 常见坑
 

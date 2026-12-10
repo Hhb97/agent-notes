@@ -99,6 +99,31 @@ compile(state, model_ctx_limit):
 - **压缩优先于丢弃**：历史摘要、工具结果字段裁剪、检索片段截断都比整段丢掉信息损失小，见 [上下文工程深入](#/deep/context-engineering)。
 - **每段都要留痕**：装配报告进入链路，回答「这条规则为什么没生效」时能一眼看到它被 DROP 了。
 
+<figure class="fig">
+<svg viewBox="0 0 760 308" class="dg" role="img" aria-label="图 2：超出预算时按优先级裁剪各类上下文片段的顺序">
+<text class="th" x="380" y="28" text-anchor="middle">预算超了，按优先级从下往上砍</text>
+<rect class="b1" x="40" y="60" width="150" height="30" rx="7"/>
+<text class="ts" x="115" y="75" text-anchor="middle" dominant-baseline="middle">系统指令</text>
+<text class="ta" x="210" y="80">永不裁剪，它定义了行为</text>
+<rect class="b1" x="40" y="96" width="150" height="30" rx="7"/>
+<text class="ts" x="115" y="111" text-anchor="middle" dominant-baseline="middle">当前问题</text>
+<text class="ta" x="210" y="116">永不裁剪，裁了就答非所问</text>
+<rect class="b2" x="40" y="132" width="150" height="30" rx="7"/>
+<text class="ts" x="115" y="147" text-anchor="middle" dominant-baseline="middle">工具清单</text>
+<text class="ta" x="210" y="152">可按相关性只留一部分</text>
+<rect class="b3" x="40" y="168" width="150" height="30" rx="7"/>
+<text class="ts" x="115" y="183" text-anchor="middle" dominant-baseline="middle">检索片段</text>
+<text class="ta" x="210" y="188">超预算时第二个砍</text>
+<rect class="b4" x="40" y="204" width="150" height="30" rx="7"/>
+<text class="ts" x="115" y="219" text-anchor="middle" dominant-baseline="middle">对话历史</text>
+<text class="ta" x="210" y="224">超预算时第一个砍，或先摘要</text>
+<rect class="bg" x="40" y="254" width="680" height="46" rx="9"/>
+<text class="ts" x="380" y="272" text-anchor="middle" dominant-baseline="middle">裁剪顺序要写死在代码里，不能每次凭感觉决定</text>
+<text class="ts" x="380" y="292" text-anchor="middle" dominant-baseline="middle">最糟的做法是「超了就从头截断」：先被截掉的正是系统指令</text>
+</svg>
+<figcaption>图 2：优先级表是上下文编译器最该先定下来的那张表</figcaption>
+</figure>
+
 ## 四、稳定前缀与缓存键
 
 ```text

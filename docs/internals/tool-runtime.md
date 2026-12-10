@@ -120,6 +120,26 @@ gateway deadline
 
 取消令牌必须一路传到下游请求；下游不支持取消时，至少要**不再等待其结果**、不回填、并靠幂等键防止二次执行。审批等待是独立的时间轴，超时走「拒绝 / 转人工队列」分支。
 
+<figure class="fig">
+<svg viewBox="0 0 760 280" class="dg" role="img" aria-label="图 2：超时没有逐层传递时外层已返回而内层仍在运行">
+<text class="th" x="380" y="28" text-anchor="middle">外层超时返回了，内层还在跑</text>
+<rect class="bg" x="40" y="58" width="680" height="130" rx="10"/>
+<text class="ts" x="60" y="78" dominant-baseline="middle">一次 run 的调用栈</text>
+<rect class="b2" x="70" y="92" width="400" height="28" rx="5"/>
+<text class="ts" x="270" y="106" text-anchor="middle" dominant-baseline="middle">run 预算 30 秒</text>
+<rect class="b3" x="90" y="126" width="300" height="28" rx="5"/>
+<text class="ts" x="240" y="140" text-anchor="middle" dominant-baseline="middle">工具超时 20 秒</text>
+<rect class="b4" x="110" y="160" width="580" height="20" rx="4"/>
+<text class="ts" x="400" y="170" text-anchor="middle" dominant-baseline="middle">底层 HTTP 没设超时，一直挂着</text>
+<line class="ld" x1="470" y1="86" x2="470" y2="186"/>
+<text class="ta" x="380" y="212" text-anchor="middle">run 已经超时返回，底层连接和线程还占着</text>
+<rect class="bg" x="40" y="226" width="680" height="46" rx="9"/>
+<text class="ts" x="380" y="244" text-anchor="middle" dominant-baseline="middle">超时要一层层传下去，而且每一层都要比外层更短</text>
+<text class="ts" x="380" y="264" text-anchor="middle" dominant-baseline="middle">只在最外层设超时，等于只让调用方早点走，资源照样被占</text>
+</svg>
+<figcaption>图 2：那根竖线右边的部分，就是泄漏出去的资源</figcaption>
+</figure>
+
 ## 深化：重试的前提是幂等
 
 没有幂等键的重试可能重复下单、重复发消息、重复扣款。重试之前先确认三件事：

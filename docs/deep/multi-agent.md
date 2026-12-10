@@ -120,6 +120,30 @@ summary: 深入多智能体架构：何时真的需要拆、四种常见拓扑�
 > [!CAUTION] 先试试把工具设计好
 > 大多数「需要多 Agent」的场景，其实是一个工具设计良好的单 Agent 加几个清晰的工具。
 
+<figure class="fig">
+<svg viewBox="0 0 760 262" class="dg" role="img" aria-label="图 2：从单代理拆成多代理后额外产生的三笔开销">
+<text class="th" x="380" y="28" text-anchor="middle">多一个代理，成本不是加一点，是乘一遍</text>
+<rect class="b1" x="40" y="62" width="150" height="44" rx="8"/>
+<text class="ts" x="115" y="78" text-anchor="middle" dominant-baseline="middle">单代理</text>
+<text class="ts" x="115" y="96" text-anchor="middle" dominant-baseline="middle">一次规划加三次工具</text>
+<line class="la" x1="190" y1="84" x2="228" y2="84" marker-end="url(#arr-a)"/>
+<rect class="b3" x="230" y="62" width="200" height="44" rx="8"/>
+<text class="ts" x="330" y="78" text-anchor="middle" dominant-baseline="middle">拆成三个子代理</text>
+<text class="ts" x="330" y="96" text-anchor="middle" dominant-baseline="middle">各自都要一份上下文</text>
+<line class="la" x1="430" y1="84" x2="468" y2="84" marker-end="url(#arr-a)"/>
+<rect class="b4" x="470" y="62" width="250" height="44" rx="8"/>
+<text class="ts" x="595" y="78" text-anchor="middle" dominant-baseline="middle">主代理还要汇总一次</text>
+<text class="ts" x="595" y="96" text-anchor="middle" dominant-baseline="middle">总 token 约三倍半</text>
+<rect class="bg" x="40" y="120" width="680" height="100" rx="9"/>
+<text class="th" x="380" y="140" text-anchor="middle">三笔额外开销</text>
+<text class="ts" x="380" y="164" text-anchor="middle">每个子代理都要重复一遍系统提示和工具清单</text>
+<text class="ts" x="380" y="186" text-anchor="middle">主代理要读完所有子代理的输出，再生成一次</text>
+<text class="ts" x="380" y="208" text-anchor="middle">失败重试按子代理各算一次，延迟方差也跟着放大</text>
+<text class="ta" x="380" y="248" text-anchor="middle">所以多代理要换来并行或隔离，只换「分工清晰」不划算</text>
+</svg>
+<figcaption>图 2：三倍半是示意，但「乘而不是加」这个性质是确定的</figcaption>
+</figure>
+
 ## 常见坑
 
 1. **为了「看起来高级」而拆**：成本和故障面翻倍，效果未必更好。

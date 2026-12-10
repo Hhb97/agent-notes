@@ -171,6 +171,26 @@ searchKB(query, deptFilter, levelFilter) -> [{ chunk_id, text, article_id, score
 
 订单、退款这类操作必须工具执行加人工确认，不能只靠模型判断。知识库更新要有明确生效时间，否则会出现「政策已经改了，Agent 还在答旧版」的情况。
 
+<figure class="fig">
+<svg viewBox="0 0 760 282" class="dg" role="img" aria-label="图 2：转人工率与一次解决率两个指标的相互制约">
+<text class="th" x="380" y="28" text-anchor="middle">两个指标互相拉扯，只盯一个必然翻车</text>
+<rect class="b4" x="40" y="62" width="200" height="38" rx="8"/>
+<text class="ts" x="140" y="81" text-anchor="middle" dominant-baseline="middle">只压转人工率</text>
+<text class="ta" x="260" y="86">机器硬答，一次解决率掉，投诉涨</text>
+<rect class="b4" x="40" y="108" width="200" height="38" rx="8"/>
+<text class="ts" x="140" y="127" text-anchor="middle" dominant-baseline="middle">只追一次解决率</text>
+<text class="ta" x="260" y="132">稍难就转人工，人力成本回到原点</text>
+<rect class="b2" x="40" y="154" width="200" height="38" rx="8"/>
+<text class="ts" x="140" y="173" text-anchor="middle" dominant-baseline="middle">两个一起定</text>
+<text class="ta" x="260" y="178">解决率的下限，加转人工率的上限</text>
+<text class="ta" x="380" y="214" text-anchor="middle">正确的说法是：在解决率不低于某个值的前提下，把转人工率压到最低</text>
+<rect class="bg" x="40" y="228" width="680" height="46" rx="9"/>
+<text class="ts" x="380" y="246" text-anchor="middle" dominant-baseline="middle">还要再加一条：转人工时必须把上下文一起带过去</text>
+<text class="ts" x="380" y="266" text-anchor="middle" dominant-baseline="middle">让用户对着人工再讲一遍，前面省下的体验全赔回去</text>
+</svg>
+<figcaption>图 2：单独看任何一个指标，都能做得很漂亮而体验更差</figcaption>
+</figure>
+
 ## 常见坑
 
 1. **所有请求都进主 Agent**：闲聊、查单号、越权请求也跑一遍循环，成本高且风险大；路由必须前置且可单独灰度。

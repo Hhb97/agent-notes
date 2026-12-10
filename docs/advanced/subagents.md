@@ -88,6 +88,26 @@ summary: 编排器—工人模式的适用边界、任务契约、上下文与�
 
 编排器拿到部分成功的结果时，要显式说明「哪些子任务没完成」，而不是把成功部分拼成一个看似完整的答案。
 
+<figure class="fig">
+<svg viewBox="0 0 760 282" class="dg" role="img" aria-label="图 2：子代理失败时主代理的三种处理策略">
+<text class="th" x="380" y="28" text-anchor="middle">一个子代理失败了，主代理怎么办</text>
+<rect class="b2" x="40" y="62" width="190" height="38" rx="8"/>
+<text class="ts" x="135" y="81" text-anchor="middle" dominant-baseline="middle">忽略，继续往下</text>
+<text class="ta" x="250" y="86">适合「三个里有两个成功就够」</text>
+<rect class="b3" x="40" y="108" width="190" height="38" rx="8"/>
+<text class="ts" x="135" y="127" text-anchor="middle" dominant-baseline="middle">只重试那一个</text>
+<text class="ta" x="250" y="132">要限次数，否则整体延迟不可控</text>
+<rect class="b4" x="40" y="154" width="190" height="38" rx="8"/>
+<text class="ts" x="135" y="173" text-anchor="middle" dominant-baseline="middle">整体判定失败</text>
+<text class="ta" x="250" y="178">适合每一路都必不可少的场景</text>
+<text class="ta" x="380" y="214" text-anchor="middle">选哪个取决于一个问题：少一路结果，答案还成立吗</text>
+<rect class="bg" x="40" y="228" width="680" height="46" rx="9"/>
+<text class="ts" x="380" y="246" text-anchor="middle" dominant-baseline="middle">不定这条策略，默认行为通常是「卡在那里等到超时」</text>
+<text class="ts" x="380" y="266" text-anchor="middle" dominant-baseline="middle">而主代理的超时，往往比所有子代理加起来还长</text>
+</svg>
+<figcaption>图 2：失败策略要和任务契约写在一起，不是出事时再想</figcaption>
+</figure>
+
 ## 六、案例一：并行竞品调研
 
 把一个「对比三款产品」的任务拆成价格、功能、评价三个工人，各自只读检索，800 token 上限，要求返回 `{结论, 证据链接, 置信度}`。总耗时从串行的约 3 分钟降到并行的约 1 分钟，且每个工人的证据都能单独复核。

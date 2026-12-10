@@ -145,6 +145,28 @@ QPS_peak × 平均轮次 × 每轮输入 token × 冗余系数 = 每分钟输入
 > [!TIP] 先定不可退让的边界
 > 比如「不允许跨租户检索」「写操作必须人工确认」，这些是架构约束，不是实现细节。
 
+<figure class="fig">
+<svg viewBox="0 0 760 284" class="dg" role="img" aria-label="图 2：四个必须先定死的非功能指标及其相互制约">
+<text class="th" x="380" y="28" text-anchor="middle">四个数先写死，架构才有判据</text>
+<rect class="bg" x="40" y="56" width="330" height="66" rx="10"/>
+<text class="ts" x="205" y="78" text-anchor="middle">P99 延迟上限</text>
+<text class="ts" x="205" y="100" text-anchor="middle">比如 3 秒，决定能不能多跳检索</text>
+<rect class="bg" x="390" y="56" width="330" height="66" rx="10"/>
+<text class="ts" x="555" y="78" text-anchor="middle">单次成本上限</text>
+<text class="ts" x="555" y="100" text-anchor="middle">比如 5 分钱，决定要不要分级路由</text>
+<rect class="bg" x="40" y="132" width="330" height="66" rx="10"/>
+<text class="ts" x="205" y="154" text-anchor="middle">准确率下限</text>
+<text class="ts" x="205" y="176" text-anchor="middle">比如 0.9，决定要不要人工兜底</text>
+<rect class="bg" x="390" y="132" width="330" height="66" rx="10"/>
+<text class="ts" x="555" y="154" text-anchor="middle">可用性目标</text>
+<text class="ts" x="555" y="176" text-anchor="middle">比如 99.5%，决定降级与多活</text>
+<text class="ta" x="380" y="228" text-anchor="middle">四个数互相制约：延迟压得越狠，准确率和成本越难同时达标</text>
+<rect class="bg" x="40" y="242" width="680" height="34" rx="9"/>
+<text class="ts" x="380" y="259" text-anchor="middle" dominant-baseline="middle">没写死之前，架构评审只会变成「看起来都挺有道理」</text>
+</svg>
+<figcaption>图 2：这四个数定不下来，后面所有设计都没有判据</figcaption>
+</figure>
+
 ## 常见坑
 
 1. **先画架构再定边界**：需求四象限没填完就开始选框架、画分层，最后发现任务根本是确定性的，根本不需要 Agent。

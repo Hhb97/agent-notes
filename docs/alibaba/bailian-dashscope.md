@@ -153,6 +153,28 @@ summary: 讲清百炼、DashScope、Qwen 三层的职责边界，OpenAI 兼容�
 > [!TIP] 先算一轮完整任务的成本
 > 用真实问题跑一次，统计输入/输出 token 与调用次数，比看单价表准确。
 
+<figure class="fig">
+<svg viewBox="0 0 760 282" class="dg" role="img" aria-label="兼容端点与原生端点在迁移成本和能力上限上的取舍">
+<text class="th" x="380" y="28" text-anchor="middle">兼容端点与原生端点，差的是「能不能用到」</text>
+<rect class="bg" x="30" y="52" width="330" height="150" rx="10"/>
+<text class="th" x="195" y="74" text-anchor="middle">兼容端点</text>
+<text class="ts" x="195" y="104" text-anchor="middle">现有代码几乎不用改</text>
+<text class="ts" x="195" y="128" text-anchor="middle">只覆盖通用能力</text>
+<text class="ts" x="195" y="152" text-anchor="middle">特有参数传不进去</text>
+<text class="ta" x="195" y="180" text-anchor="middle">迁移快，上限低</text>
+<rect class="bg" x="400" y="52" width="330" height="150" rx="10"/>
+<text class="th" x="565" y="74" text-anchor="middle">原生端点</text>
+<text class="ts" x="565" y="104" text-anchor="middle">要用对应的 SDK</text>
+<text class="ts" x="565" y="128" text-anchor="middle">能用到全部参数和能力</text>
+<text class="ts" x="565" y="152" text-anchor="middle">换厂商时改动大</text>
+<text class="ta" x="565" y="180" text-anchor="middle">迁移慢，上限高</text>
+<text class="ta" x="380" y="226" text-anchor="middle">先用兼容端点跑通，确实需要某个特有能力了再换原生</text>
+<rect class="bg" x="40" y="240" width="680" height="34" rx="9"/>
+<text class="ts" x="380" y="257" text-anchor="middle" dominant-baseline="middle">最糟的是一开始就混用：一半走兼容一半走原生，谁也说不清</text>
+</svg>
+<figcaption>兼容端点是最大公约数，够用就别急着换；真不够了再换，而不是一开始就两套混着写。</figcaption>
+</figure>
+
 ## 常见坑
 
 > [!WARNING] 六个高频坑

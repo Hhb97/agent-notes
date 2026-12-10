@@ -106,6 +106,34 @@ RunState = {
 
 **恰好一次（effectively once）是组合出来的**：至少一次投递 + 幂等执行 + 去重追加，而不是靠某个框架开关，见 [状态持久化与恢复语义](#/internals/durability)。
 
+<figure class="fig">
+<svg viewBox="0 0 760 290" class="dg" role="img" aria-label="图 2：崩溃恢复时如何判断某一步的副作用是否已经发生">
+<text class="th" x="380" y="28" text-anchor="middle">恢复时，怎么知道这一步做过没有</text>
+<rect class="b1" x="40" y="62" width="150" height="38" rx="8"/>
+<text class="ts" x="115" y="81" text-anchor="middle" dominant-baseline="middle">第 3 步开始</text>
+<line class="l" x1="190" y1="81" x2="208" y2="81" marker-end="url(#arr)"/>
+<rect class="b4" x="210" y="62" width="150" height="38" rx="8"/>
+<text class="ts" x="285" y="81" text-anchor="middle" dominant-baseline="middle">工具已执行</text>
+<line class="l" x1="360" y1="81" x2="378" y2="81" marker-end="url(#arr)"/>
+<rect class="b4" x="380" y="62" width="150" height="38" rx="8"/>
+<text class="ts" x="455" y="81" text-anchor="middle" dominant-baseline="middle">结果还没落盘</text>
+<line class="l" x1="530" y1="81" x2="548" y2="81" marker-end="url(#arr)"/>
+<rect class="b4" x="550" y="62" width="170" height="38" rx="8"/>
+<text class="ts" x="635" y="81" text-anchor="middle" dominant-baseline="middle">进程崩溃</text>
+<text class="ts" x="380" y="124" text-anchor="middle">恢复时读到的状态：第 3 步是「进行中」</text>
+<rect class="bg" x="40" y="142" width="330" height="70" rx="9"/>
+<text class="th" x="205" y="162" text-anchor="middle">没有幂等键</text>
+<text class="ts" x="205" y="186" text-anchor="middle">只能重跑，可能重复下单</text>
+<rect class="bg" x="400" y="142" width="330" height="70" rx="9"/>
+<text class="th" x="565" y="162" text-anchor="middle">有幂等键</text>
+<text class="ts" x="565" y="186" text-anchor="middle">工具识别出重复，返回上次结果</text>
+<text class="ta" x="380" y="240" text-anchor="middle">状态机能记住「走到哪」，记不住「副作用发生没发生」</text>
+<rect class="bg" x="40" y="254" width="680" height="28" rx="9"/>
+<text class="ts" x="380" y="268" text-anchor="middle" dominant-baseline="middle">后半句只有工具自己知道，所以幂等必须做在工具里</text>
+</svg>
+<figcaption>图 2：状态机做得再细，也替代不了工具侧的那张去重表</figcaption>
+</figure>
+
 ## 五、关键参数
 
 | 参数 | 作用 | 建议 |

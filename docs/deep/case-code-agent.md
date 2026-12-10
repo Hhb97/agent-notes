@@ -92,6 +92,33 @@ summary: 以代码助手为例拆解真实架构：仓库索引与上下文装�
 - 只回填可恢复错误（编译 / 测试失败），权限拒绝、命令白名单拦截不重试；
 - 记录每次尝试的 diff 与结果，避免反复生成同一个错误补丁，见 [可靠性、成本与评测门禁](#/deep/reliability-eval)。
 
+<figure class="fig">
+<svg viewBox="0 0 760 272" class="dg" role="img" aria-label="图 2：自纠正循环必须具备的三个出口">
+<text class="th" x="380" y="28" text-anchor="middle">自纠正要有出口，否则就是在原地打转</text>
+<rect class="b1" x="60" y="62" width="150" height="40" rx="8"/>
+<text class="ts" x="135" y="82" text-anchor="middle" dominant-baseline="middle">改一版代码</text>
+<line class="l" x1="210" y1="82" x2="228" y2="82" marker-end="url(#arr)"/>
+<rect class="b2" x="230" y="62" width="150" height="40" rx="8"/>
+<text class="ts" x="305" y="82" text-anchor="middle" dominant-baseline="middle">跑测试</text>
+<line class="l" x1="380" y1="82" x2="398" y2="82" marker-end="url(#arr)"/>
+<rect class="b3" x="400" y="62" width="150" height="40" rx="8"/>
+<text class="ts" x="475" y="82" text-anchor="middle" dominant-baseline="middle">读失败信息</text>
+<line class="ld" x1="475" y1="102" x2="475" y2="126"/>
+<line class="ld" x1="135" y1="126" x2="475" y2="126"/>
+<line class="la" x1="135" y1="126" x2="135" y2="106" marker-end="url(#arr-a)"/>
+<line class="l" x1="550" y1="82" x2="578" y2="82" marker-end="url(#arr)"/>
+<rect class="b5" x="580" y="62" width="150" height="40" rx="8"/>
+<text class="ts" x="655" y="82" text-anchor="middle" dominant-baseline="middle">通过，交人审查</text>
+<rect class="bg" x="40" y="146" width="680" height="96" rx="9"/>
+<text class="th" x="380" y="166" text-anchor="middle">三个必须有的出口</text>
+<text class="ts" x="380" y="190" text-anchor="middle">最大轮次：三到五轮还改不好，说明方向就是错的</text>
+<text class="ts" x="380" y="210" text-anchor="middle">无进展检测：连续两轮同样的失败，立刻停</text>
+<text class="ts" x="380" y="230" text-anchor="middle">测试数量变少：它可能在删测试，而不是在修代码</text>
+<text class="ta" x="380" y="262" text-anchor="middle">第三条最容易漏，而它是最危险的一种「成功」</text>
+</svg>
+<figcaption>图 2：没有第三条出口，绿色的测试结果本身就不可信了</figcaption>
+</figure>
+
 ## 六、评测指标
 
 | 指标 | 说明 |

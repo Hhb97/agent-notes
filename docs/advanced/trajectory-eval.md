@@ -1,6 +1,6 @@
 ---
 level: 深入
-tags: [轨迹评测, LLM裁判, 回归测试, 门禁, 回归样本]
+tags: [轨迹评测, LLM 裁判, 回归测试, 门禁, 回归样本]
 summary: 从「答案对不对」升级到「过程对不对」：轨迹的四个断言维度、三类裁判的分工、两个案例与发布门禁的设计。
 ---
 
@@ -40,7 +40,7 @@ summary: 从「答案对不对」升级到「过程对不对」：轨迹的四�
 ## 三、三类裁判
 
 <figure class="fig">
-<svg viewBox="0 0 760 200" class="dg" role="img" aria-label="轨迹评测的三类裁判：规则断言检查硬约束，LLM裁判评估语义质量，重放验证稳定性，共同汇入发布门禁">
+<svg viewBox="0 0 760 200" class="dg" role="img" aria-label="轨迹评测的三类裁判：规则断言检查硬约束，LLM 裁判评估语义质量，重放验证稳定性，共同汇入发布门禁">
 <rect class="b1" x="20" y="70" width="120" height="44" rx="9"/><text class="ts" x="80" y="92" text-anchor="middle" dominant-baseline="middle">一次 run</text>
 <rect class="b2" x="180" y="24" width="170" height="42" rx="8"/><text class="ts" x="265" y="45" text-anchor="middle" dominant-baseline="middle">规则断言</text>
 <rect class="b2" x="180" y="78" width="170" height="42" rx="8"/><text class="ts" x="265" y="99" text-anchor="middle" dominant-baseline="middle">LLM 裁判</text>
@@ -107,6 +107,32 @@ summary: 从「答案对不对」升级到「过程对不对」：轨迹的四�
 
 > [!TIP] 每个事故至少补一条硬断言
 > 事故复盘如果只改提示词、不补断言，同类问题迟早会再犯。
+
+<figure class="fig">
+<svg viewBox="0 0 760 262" class="dg" role="img" aria-label="图 2：线上坏案例回流成回归样本的闭环">
+<text class="th" x="380" y="28" text-anchor="middle">线上失败不该只变成一条工单</text>
+<rect class="b4" x="40" y="62" width="160" height="40" rx="8"/>
+<text class="ts" x="120" y="82" text-anchor="middle" dominant-baseline="middle">线上出现坏案例</text>
+<line class="l" x1="200" y1="82" x2="218" y2="82" marker-end="url(#arr)"/>
+<rect class="b3" x="220" y="62" width="160" height="40" rx="8"/>
+<text class="ts" x="300" y="82" text-anchor="middle" dominant-baseline="middle">脱敏后入库</text>
+<line class="l" x1="380" y1="82" x2="398" y2="82" marker-end="url(#arr)"/>
+<rect class="b2" x="400" y="62" width="160" height="40" rx="8"/>
+<text class="ts" x="480" y="82" text-anchor="middle" dominant-baseline="middle">标注期望轨迹</text>
+<line class="l" x1="560" y1="82" x2="578" y2="82" marker-end="url(#arr)"/>
+<rect class="b1" x="580" y="62" width="150" height="40" rx="8"/>
+<text class="ts" x="655" y="82" text-anchor="middle" dominant-baseline="middle">进回归集</text>
+<line class="ld" x1="655" y1="102" x2="655" y2="132"/>
+<line class="ld" x1="120" y1="132" x2="655" y2="132"/>
+<line class="la" x1="120" y1="132" x2="120" y2="108" marker-end="url(#arr-a)"/>
+<text class="ts" x="388" y="150" text-anchor="middle">下次改动会被它挡住</text>
+<text class="ta" x="380" y="182" text-anchor="middle">一个坏案例只修一次，和把它变成永久用例，差别在这里</text>
+<rect class="bg" x="40" y="196" width="680" height="56" rx="9"/>
+<text class="ts" x="380" y="214" text-anchor="middle" dominant-baseline="middle">回归集涨得慢没关系，它只增不减这一点才重要</text>
+<text class="ts" x="380" y="236" text-anchor="middle" dominant-baseline="middle">三个月之后，它会比任何人工测试计划都更贴近真实分布</text>
+</svg>
+<figcaption>图 2：这个闭环不闭上，评测集永远停在上线那天的样子</figcaption>
+</figure>
 
 ## 常见坑
 

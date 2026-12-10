@@ -116,6 +116,28 @@ summary: 把 Agent 上线后的工程质量拆成三块：失败分类与幂等�
 
 成本也要进门禁：单次任务的 p95 成本超限就阻止发布。告警要能定位到具体环节，否则值班的人只能靠翻日志猜。
 
+<figure class="fig">
+<svg viewBox="0 0 760 282" class="dg" role="img" aria-label="图 2：诊断指标与可作为 SLO 的用户可感知指标">
+<text class="th" x="380" y="28" text-anchor="middle">SLO 要定在用户感觉得到的那一层</text>
+<rect class="bg" x="30" y="52" width="330" height="150" rx="10"/>
+<text class="th" x="195" y="74" text-anchor="middle">不该当 SLO 的</text>
+<text class="ts" x="195" y="104" text-anchor="middle">模型调用成功率</text>
+<text class="ts" x="195" y="128" text-anchor="middle">平均 token 数</text>
+<text class="ts" x="195" y="152" text-anchor="middle">检索召回率</text>
+<text class="ta" x="195" y="180" text-anchor="middle">用户感觉不到这些</text>
+<rect class="bg" x="400" y="52" width="330" height="150" rx="10"/>
+<text class="th" x="565" y="74" text-anchor="middle">该当 SLO 的</text>
+<text class="ts" x="565" y="104" text-anchor="middle">一次提问多久出结果</text>
+<text class="ts" x="565" y="128" text-anchor="middle">答案被采纳的比例</text>
+<text class="ts" x="565" y="152" text-anchor="middle">需要转人工的比例</text>
+<text class="ta" x="565" y="180" text-anchor="middle">用户每天在体验这些</text>
+<text class="ta" x="380" y="226" text-anchor="middle">左边那列是诊断指标，用来排查；右边那列才是承诺</text>
+<rect class="bg" x="40" y="240" width="680" height="34" rx="9"/>
+<text class="ts" x="380" y="257" text-anchor="middle" dominant-baseline="middle">把诊断指标当 SLO，就会出现「指标全绿但用户在投诉」</text>
+</svg>
+<figcaption>图 2：左边那列一个都不能少，但它们都不该写进承诺里</figcaption>
+</figure>
+
 ## 常见坑
 
 1. **所有错误都重试**：权限拒绝、静态校验拦截被反复重试，变成攻击面。

@@ -87,6 +87,28 @@ question → 判断是否需要检索
 > [!NOTE] 别让自评也用大模型
 > 自评常常只需判断「有没有片段包含这个实体/日期」，用规则或小模型更省。只有判断语义相关性时才值得用强模型。
 
+<figure class="fig">
+<svg viewBox="0 0 760 282" class="dg" role="img" aria-label="图 2：固定检索与模型自主决定检索次数的成本延迟对比">
+<text class="th" x="380" y="28" text-anchor="middle">能自己决定再查一次，代价是轮次不确定</text>
+<rect class="bg" x="30" y="52" width="330" height="150" rx="10"/>
+<text class="th" x="195" y="74" text-anchor="middle">固定一次检索</text>
+<text class="ts" x="195" y="104" text-anchor="middle">一次检索加一次模型调用</text>
+<text class="ts" x="195" y="128" text-anchor="middle">延迟可预测，约 1.5 秒</text>
+<text class="ts" x="195" y="152" text-anchor="middle">多跳问题答不了</text>
+<text class="ta" x="195" y="180" text-anchor="middle">成本固定</text>
+<rect class="bg" x="400" y="52" width="330" height="150" rx="10"/>
+<text class="th" x="565" y="74" text-anchor="middle">模型自己决定检索几次</text>
+<text class="ts" x="565" y="104" text-anchor="middle">1 到 5 次，平均 2.3 次</text>
+<text class="ts" x="565" y="128" text-anchor="middle">P99 延迟可能到 8 秒</text>
+<text class="ts" x="565" y="152" text-anchor="middle">多跳问题能答对</text>
+<text class="ta" x="565" y="180" text-anchor="middle">成本是前者的两三倍</text>
+<text class="ta" x="380" y="226" text-anchor="middle">所以要设轮次上限，并把「检索了几次」当成指标盯住</text>
+<rect class="bg" x="40" y="240" width="680" height="34" rx="9"/>
+<text class="ts" x="380" y="257" text-anchor="middle" dominant-baseline="middle">平均 2.3 次听着不多，但它意味着 P99 用户要多等好几秒</text>
+</svg>
+<figcaption>图 2：自主检索买到的是答对率，付出的是延迟的方差</figcaption>
+</figure>
+
 ## 五、案例一：多跳产品兼容查询
 
 用户问「A 产品 3.2 版能不能接 B 网关的 v2 接口」。一次检索通常只召回 A 的产品页。

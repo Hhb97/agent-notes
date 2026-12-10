@@ -181,6 +181,34 @@ inject_policy(sql_ast, session) -> sql_ast  # 强制行级谓词与租户条件
 > [!TIP] 把口径写进语义层
 > 「活跃用户」「成交额」这类指标的定义要由语义层统一提供，不能让模型自己猜。
 
+<figure class="fig">
+<svg viewBox="0 0 760 292" class="dg" role="img" aria-label="图 2：查询结果在回答之前要先通过自检">
+<text class="th" x="380" y="28" text-anchor="middle">查出来的数，要先自己检查一遍再给出去</text>
+<rect class="b1" x="30" y="62" width="150" height="40" rx="8"/>
+<text class="ts" x="105" y="82" text-anchor="middle" dominant-baseline="middle">生成 SQL</text>
+<line class="l" x1="180" y1="82" x2="198" y2="82" marker-end="url(#arr)"/>
+<rect class="b2" x="200" y="62" width="150" height="40" rx="8"/>
+<text class="ts" x="275" y="82" text-anchor="middle" dominant-baseline="middle">执行拿到结果</text>
+<line class="l" x1="350" y1="82" x2="368" y2="82" marker-end="url(#arr)"/>
+<rect class="b3" x="370" y="62" width="180" height="40" rx="8"/>
+<text class="ts" x="460" y="82" text-anchor="middle" dominant-baseline="middle">结果自检</text>
+<line class="l" x1="550" y1="82" x2="568" y2="82" marker-end="url(#arr)"/>
+<rect class="b5" x="570" y="62" width="160" height="40" rx="8"/>
+<text class="ts" x="650" y="82" text-anchor="middle" dominant-baseline="middle">连同口径一起回答</text>
+<line class="ld" x1="460" y1="102" x2="460" y2="126"/>
+<line class="ld" x1="105" y1="126" x2="460" y2="126"/>
+<line class="la" x1="105" y1="126" x2="105" y2="106" marker-end="url(#arr-a)"/>
+<text class="ts" x="282" y="144" text-anchor="middle">自检不过就重写一遍</text>
+<rect class="bg" x="40" y="160" width="680" height="98" rx="9"/>
+<text class="th" x="380" y="180" text-anchor="middle">自检至少看三件事</text>
+<text class="ts" x="380" y="204" text-anchor="middle">行数是不是 0，或者大得离谱</text>
+<text class="ts" x="380" y="226" text-anchor="middle">时间范围和过滤条件，和问题对不对得上</text>
+<text class="ts" x="380" y="248" text-anchor="middle">有没有漏掉分区条件，导致扫了全表</text>
+<text class="ta" x="380" y="282" text-anchor="middle">一个没自检的错误数字，比「我查不到」危害大得多</text>
+</svg>
+<figcaption>图 2：错的数字会被当成结论带进决策，而「查不到」不会</figcaption>
+</figure>
+
 ## 常见坑
 
 1. **没有口径治理就先上问答**：同名字段有多种业务含义，SQL 执行成功但数字全错；先建语义层与指标口径。

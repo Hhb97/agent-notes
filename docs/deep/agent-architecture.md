@@ -131,6 +131,28 @@ summary: 给出生产级 Agent 系统的完整分层架构：接入与会话、�
 | 成本突增 | 账单异常 | 预算上限熔断、模型分级路由、告警 |
 | 提示注入 | 模型尝试越权动作 | 工具层白名单 + 动作审批 + 审计告警 |
 
+<figure class="fig">
+<svg viewBox="0 0 760 310" class="dg" role="img" aria-label="图 2：四类依赖不可用时各自的降级路线">
+<text class="th" x="380" y="28" text-anchor="middle">每个依赖挂掉，都该有一条降级路线</text>
+<rect class="b4" x="40" y="62" width="190" height="36" rx="8"/>
+<text class="ts" x="135" y="80" text-anchor="middle" dominant-baseline="middle">模型服务不可用</text>
+<text class="ta" x="250" y="85">切备用模型，或明确返回稍后重试</text>
+<rect class="b4" x="40" y="108" width="190" height="36" rx="8"/>
+<text class="ts" x="135" y="126" text-anchor="middle" dominant-baseline="middle">向量库不可用</text>
+<text class="ta" x="250" y="131">退化成不带检索的回答，并标注出来</text>
+<rect class="b4" x="40" y="154" width="190" height="36" rx="8"/>
+<text class="ts" x="135" y="172" text-anchor="middle" dominant-baseline="middle">某个工具不可用</text>
+<text class="ta" x="250" y="177">从工具清单里摘掉，而不是让它报错</text>
+<rect class="b4" x="40" y="200" width="190" height="36" rx="8"/>
+<text class="ts" x="135" y="218" text-anchor="middle" dominant-baseline="middle">记忆存储不可用</text>
+<text class="ta" x="250" y="223">降级成单轮，别让整个会话挂掉</text>
+<text class="ta" x="380" y="258" text-anchor="middle">没有降级设计，任何一个依赖抖动都会变成整体不可用</text>
+<rect class="bg" x="40" y="272" width="680" height="34" rx="9"/>
+<text class="ts" x="380" y="289" text-anchor="middle" dominant-baseline="middle">降级要让用户看得出来，而不是默默给一个质量更差的答案</text>
+</svg>
+<figcaption>图 2：降级路线要在设计时写好，不是故障当天临时想</figcaption>
+</figure>
+
 ## 深化：三条链路的分工
 
 生产系统里至少有三条链路，混在一起会互相拖累：

@@ -78,6 +78,34 @@ summary: 以运维诊断智能体为例拆解真实架构：告警接入、指�
 
 **结论必须挂证据 ID**：这是防幻觉最有效的工程手段。模型可以给出推断，但每个推断都要能回查到具体指标片段 / 日志聚类 / span，见 [企业知识库助手架构](#/deep/case-kb-agent) 里的引用校验思路。
 
+<figure class="fig">
+<svg viewBox="0 0 760 266" class="dg" role="img" aria-label="图 2：排障中并行提出多个假设并各自用证据验证">
+<text class="th" x="380" y="28" text-anchor="middle">排障是假设与验证的循环，不是一次推理</text>
+<rect class="b1" x="290" y="56" width="180" height="36" rx="8"/>
+<text class="ts" x="380" y="74" text-anchor="middle" dominant-baseline="middle">现象：接口超时</text>
+<line class="la" x1="340" y1="92" x2="150" y2="124" marker-end="url(#arr-a)"/>
+<line class="la" x1="380" y1="92" x2="380" y2="124" marker-end="url(#arr-a)"/>
+<line class="la" x1="420" y1="92" x2="610" y2="124" marker-end="url(#arr-a)"/>
+<rect class="b3" x="50" y="128" width="200" height="36" rx="8"/>
+<text class="ts" x="150" y="146" text-anchor="middle" dominant-baseline="middle">假设 A：下游慢</text>
+<rect class="b3" x="280" y="128" width="200" height="36" rx="8"/>
+<text class="ts" x="380" y="146" text-anchor="middle" dominant-baseline="middle">假设 B：GC 停顿</text>
+<rect class="b3" x="510" y="128" width="200" height="36" rx="8"/>
+<text class="ts" x="610" y="146" text-anchor="middle" dominant-baseline="middle">假设 C：连接池满</text>
+<rect class="bg" x="50" y="172" width="200" height="50" rx="9"/>
+<text class="ts" x="150" y="190" text-anchor="middle">查下游 RT 指标</text>
+<text class="ts" x="150" y="210" text-anchor="middle">正常，排除</text>
+<rect class="bg" x="280" y="172" width="200" height="50" rx="9"/>
+<text class="ts" x="380" y="190" text-anchor="middle">查 GC 日志</text>
+<text class="ts" x="380" y="210" text-anchor="middle">有 Full GC，命中</text>
+<rect class="bg" x="510" y="172" width="200" height="50" rx="9"/>
+<text class="ts" x="610" y="190" text-anchor="middle">查连接池等待数</text>
+<text class="ts" x="610" y="210" text-anchor="middle">是 GC 带来的结果</text>
+<text class="ta" x="380" y="250" text-anchor="middle">每个假设都要配一条「用什么证据证伪」，否则只是在猜</text>
+</svg>
+<figcaption>图 2：三条并行验证，比顺着一条猜下去快得多，也更不容易钻牛角尖</figcaption>
+</figure>
+
 ## 五、动作分级
 
 | 级别 | 例子 | 是否自动执行 |

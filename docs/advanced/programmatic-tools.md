@@ -100,6 +100,33 @@ summary: 工具多到塞不下时怎么办：工具检索、按阶段动态暴�
 > [!TIP] 把脚本纳入轨迹记录
 > 记录生成了什么脚本、静态检查是否通过、执行了哪些工具调用。出问题时才能定位是模型写错还是执行环境放错。
 
+<figure class="fig">
+<svg viewBox="0 0 760 254" class="dg" role="img" aria-label="图 2：执行模型生成的编排脚本前必须通过的三道检查">
+<text class="th" x="380" y="28" text-anchor="middle">生成代码可以，执行任意代码不行</text>
+<rect class="b1" x="30" y="62" width="170" height="40" rx="8"/>
+<text class="ts" x="115" y="82" text-anchor="middle" dominant-baseline="middle">模型生成一段脚本</text>
+<line class="l" x1="200" y1="82" x2="218" y2="82" marker-end="url(#arr)"/>
+<rect class="b3" x="220" y="62" width="170" height="40" rx="8"/>
+<text class="ts" x="305" y="76" text-anchor="middle" dominant-baseline="middle">① 语法解析</text>
+<text class="ts" x="305" y="92" text-anchor="middle" dominant-baseline="middle">只允许白名单调用</text>
+<line class="l" x1="390" y1="82" x2="408" y2="82" marker-end="url(#arr)"/>
+<rect class="b3" x="410" y="62" width="170" height="40" rx="8"/>
+<text class="ts" x="495" y="76" text-anchor="middle" dominant-baseline="middle">② 静态检查</text>
+<text class="ts" x="495" y="92" text-anchor="middle" dominant-baseline="middle">禁止导入与反射</text>
+<line class="l" x1="580" y1="82" x2="598" y2="82" marker-end="url(#arr)"/>
+<rect class="b2" x="600" y="62" width="130" height="40" rx="8"/>
+<text class="ts" x="665" y="76" text-anchor="middle" dominant-baseline="middle">③ 沙箱执行</text>
+<text class="ts" x="665" y="92" text-anchor="middle" dominant-baseline="middle">限时限资源</text>
+<text class="ta" x="380" y="130" text-anchor="middle">三道都过了才执行，任何一道不过就当生成失败重来</text>
+<rect class="bg" x="40" y="146" width="680" height="100" rx="9"/>
+<text class="th" x="380" y="166" text-anchor="middle">为什么不能少任何一道</text>
+<text class="ts" x="380" y="190" text-anchor="middle">只做白名单：模型可以用白名单里的函数拼出危险组合</text>
+<text class="ts" x="380" y="212" text-anchor="middle">只做静态检查：绕过方式太多，检查永远追不上</text>
+<text class="ts" x="380" y="234" text-anchor="middle">只做沙箱：沙箱逃逸是真实存在的，而且很难发现</text>
+</svg>
+<figcaption>图 2：三道检查是互补的，任何一道都挡不住另外两道的缺口</figcaption>
+</figure>
+
 ## 常见坑
 
 1. **工具描述只写名字**：检索不到，模型也判断不了该用哪个。

@@ -105,6 +105,36 @@ AG-UI（Agent-User Interaction Protocol）把这些交互标准化。截至 2026
 > [!TIP] 把前端工具当公共 API 设计
 > 假设任何恶意输入都可能调到它，再决定参数校验与权限。
 
+<figure class="fig">
+<svg viewBox="0 0 760 290" class="dg" role="img" aria-label="图 2：后端工具与前端工具在安全边界上的差别">
+<text class="th" x="380" y="28" text-anchor="middle">前端能提供工具，边界就前移到了浏览器</text>
+<text class="ts" x="24" y="86" dominant-baseline="middle">后端工具</text>
+<rect class="b2" x="100" y="62" width="150" height="44" rx="8"/>
+<text class="ts" x="175" y="80" text-anchor="middle" dominant-baseline="middle">模型请求</text>
+<text class="ts" x="175" y="98" text-anchor="middle" dominant-baseline="middle">服务端执行</text>
+<line class="l" x1="250" y1="84" x2="268" y2="84" marker-end="url(#arr)"/>
+<rect class="b2" x="270" y="62" width="200" height="44" rx="8"/>
+<text class="ts" x="370" y="80" text-anchor="middle" dominant-baseline="middle">服务端有完整上下文</text>
+<text class="ts" x="370" y="98" text-anchor="middle" dominant-baseline="middle">鉴权和审计都在这里</text>
+<text class="ta" x="610" y="86" text-anchor="middle">边界清晰</text>
+<line class="ld" x1="24" y1="120" x2="736" y2="120"/>
+<text class="ts" x="24" y="166" dominant-baseline="middle">前端工具</text>
+<rect class="b4" x="100" y="142" width="150" height="44" rx="8"/>
+<text class="ts" x="175" y="160" text-anchor="middle" dominant-baseline="middle">模型请求</text>
+<text class="ts" x="175" y="178" text-anchor="middle" dominant-baseline="middle">浏览器执行</text>
+<line class="l" x1="250" y1="164" x2="268" y2="164" marker-end="url(#arr)"/>
+<rect class="b4" x="270" y="142" width="200" height="44" rx="8"/>
+<text class="ts" x="370" y="160" text-anchor="middle" dominant-baseline="middle">拿的是用户的身份</text>
+<text class="ts" x="370" y="178" text-anchor="middle" dominant-baseline="middle">服务端看不到这次调用</text>
+<text class="ta" x="610" y="166" text-anchor="middle">边界在客户端</text>
+<text class="ta" x="380" y="222" text-anchor="middle">好处是能操作页面状态，代价是这次调用服务端审计不到</text>
+<rect class="bg" x="40" y="236" width="680" height="46" rx="9"/>
+<text class="ts" x="380" y="254" text-anchor="middle" dominant-baseline="middle">所以前端工具只放只读和纯界面操作，写操作留在服务端</text>
+<text class="ts" x="380" y="274" text-anchor="middle" dominant-baseline="middle">真要让前端发起写操作，也得走服务端接口再鉴权一次</text>
+</svg>
+<figcaption>图 2：前端工具的方便和它的审计盲区，是同一件事</figcaption>
+</figure>
+
 ## 常见坑
 
 1. **只显示文本不处理工具事件**：用户看到「正在调用工具」，界面却毫无变化。

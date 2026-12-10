@@ -191,6 +191,26 @@ Agent 项目里工具会快速增殖，每个工具背后是一个内部 REST AP
 > [!CAUTION] 缓存键要包含版本
 > 提示词模板、模型版本或知识库版本变化后，旧缓存就会失效。把版本号写进缓存键。
 
+<figure class="fig">
+<svg viewBox="0 0 760 282" class="dg" role="img" aria-label="语义缓存的三种命中情况与其中两种风险">
+<text class="th" x="380" y="28" text-anchor="middle">语义缓存最省钱，也最容易出事</text>
+<rect class="b2" x="40" y="62" width="220" height="38" rx="8"/>
+<text class="ts" x="150" y="81" text-anchor="middle" dominant-baseline="middle">两句话意思确实一样</text>
+<text class="ta" x="280" y="86">命中缓存，省一次调用，正确</text>
+<rect class="b4" x="40" y="108" width="220" height="38" rx="8"/>
+<text class="ts" x="150" y="127" text-anchor="middle" dominant-baseline="middle">意思相近但关键词不同</text>
+<text class="ta" x="280" y="132">「北京天气」命中了「上海天气」</text>
+<rect class="b4" x="40" y="154" width="220" height="38" rx="8"/>
+<text class="ts" x="150" y="173" text-anchor="middle" dominant-baseline="middle">同一句话不同用户</text>
+<text class="ta" x="280" y="178">命中别人的答案，可能泄露数据</text>
+<text class="ta" x="380" y="214" text-anchor="middle">相似度阈值调高省不下多少，调低就开始串答案</text>
+<rect class="bg" x="40" y="228" width="680" height="46" rx="9"/>
+<text class="ts" x="380" y="246" text-anchor="middle" dominant-baseline="middle">缓存键里必须带上租户和用户维度，否则第三行一定会发生</text>
+<text class="ts" x="380" y="266" text-anchor="middle" dominant-baseline="middle">带个人数据的回答干脆别进缓存，省下的钱不值那个风险</text>
+</svg>
+<figcaption>省钱的插件要和隔离维度一起配，不然省下的是钱，赔出去的是数据。</figcaption>
+</figure>
+
 ## 常见坑
 
 > [!WARNING] 六个高频坑

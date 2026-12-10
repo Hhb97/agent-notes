@@ -179,6 +179,26 @@ SSE  /v1/research/{task_id}/events -> plan_ready | subtask_done | writing | veri
 > [!NOTE] 「研究完了」要有判据
 > 明确定义什么算完成：覆盖了多少子问题、关键结论是否有证据、是否有未解决的矛盾。
 
+<figure class="fig">
+<svg viewBox="0 0 760 268" class="dg" role="img" aria-label="图 2：证据库与上下文窗口的分工">
+<text class="th" x="380" y="28" text-anchor="middle">长任务跑的是证据库，不是上下文窗口</text>
+<rect class="b1" x="40" y="62" width="280" height="120" rx="10"/>
+<text class="ts" x="180" y="84" text-anchor="middle" dominant-baseline="middle">证据库</text>
+<text class="ts" x="180" y="108" text-anchor="middle" dominant-baseline="middle">几百条片段，带来源和时间</text>
+<text class="ts" x="180" y="132" text-anchor="middle" dominant-baseline="middle">跨轮次、跨天都还在</text>
+<text class="ts" x="180" y="156" text-anchor="middle" dominant-baseline="middle">可以一直增长</text>
+<text class="ts" x="360" y="104" text-anchor="middle">按需取</text>
+<line class="la" x1="320" y1="120" x2="400" y2="120" marker-end="url(#arr-a)"/>
+<rect class="b3" x="410" y="84" width="280" height="76" rx="10"/>
+<text class="ts" x="550" y="106" text-anchor="middle" dominant-baseline="middle">上下文窗口</text>
+<text class="ts" x="550" y="130" text-anchor="middle" dominant-baseline="middle">每次只装进最相关的十来条</text>
+<text class="ta" x="380" y="212" text-anchor="middle">窗口是工作台，证据库才是仓库，别把仓库搬上工作台</text>
+<rect class="bg" x="40" y="226" width="680" height="34" rx="9"/>
+<text class="ts" x="380" y="243" text-anchor="middle" dominant-baseline="middle">关键设计是证据怎么存、怎么挑，而不是窗口够不够大</text>
+</svg>
+<figcaption>图 2：窗口再大也有上限，证据库没有——所以长任务要靠后者</figcaption>
+</figure>
+
 ## 常见坑
 
 1. **所有子任务共用一个上下文**：跑到第五个子任务前面全被挤掉，靠摘要又丢细节；大对象外置到证据库，只回传摘要与 `evidence_id`。

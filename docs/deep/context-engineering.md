@@ -71,6 +71,32 @@ summary: 把上下文当作有预算的稀缺资源来设计：拆解一次请�
 
 **顺序建议**：先裁剪工具结果与检索片段（低风险、收益大），再处理历史，最后才考虑子任务隔离。
 
+<figure class="fig">
+<svg viewBox="0 0 760 284" class="dg" role="img" aria-label="图 2：三种上下文压缩策略各自丢掉什么">
+<text class="th" x="380" y="28" text-anchor="middle">三种压缩，丢掉的东西不一样</text>
+<rect class="bg" x="27" y="56" width="226" height="130" rx="10"/>
+<text class="th" x="140" y="78" text-anchor="middle">直接截断</text>
+<text class="ts" x="140" y="106" text-anchor="middle">最便宜，零额外调用</text>
+<text class="ts" x="140" y="128" text-anchor="middle">丢掉的是最早的内容</text>
+<text class="ta" x="140" y="160" text-anchor="middle">开头的约定会消失</text>
+<rect class="bg" x="267" y="56" width="226" height="130" rx="10"/>
+<text class="th" x="380" y="78" text-anchor="middle">滚动摘要</text>
+<text class="ts" x="380" y="106" text-anchor="middle">多一次模型调用</text>
+<text class="ts" x="380" y="128" text-anchor="middle">保住主线，丢掉细节</text>
+<text class="ta" x="380" y="160" text-anchor="middle">细节问题答不出来</text>
+<rect class="bg" x="507" y="56" width="226" height="130" rx="10"/>
+<text class="th" x="620" y="78" text-anchor="middle">存起来按需回忆</text>
+<text class="ts" x="620" y="106" text-anchor="middle">历史全部进向量库</text>
+<text class="ts" x="620" y="128" text-anchor="middle">按当前问题捞回来</text>
+<text class="ta" x="620" y="160" text-anchor="middle">捞不准就等于没有</text>
+<text class="ta" x="380" y="216" text-anchor="middle">没有不丢信息的压缩，只有「丢掉的那部分重不重要」</text>
+<rect class="bg" x="40" y="230" width="680" height="46" rx="9"/>
+<text class="ts" x="380" y="248" text-anchor="middle" dominant-baseline="middle">常见组合：近几轮原样保留，更早的滚动摘要，再早的进向量库</text>
+<text class="ts" x="380" y="268" text-anchor="middle" dominant-baseline="middle">三段的边界要可配，而且要能在评测里调出来</text>
+</svg>
+<figcaption>图 2：三种都在丢东西，区别只是你选择丢哪一类</figcaption>
+</figure>
+
 ## 三、检索链路的优化点
 
 | 环节 | 问题 | 手段 |

@@ -83,6 +83,33 @@ summary: 用最小可运行规模讲透 Text-to-SQL 的安全闭环：Schema 检
 
 **行级权限必须由执行层强制注入**，不能指望模型「记得加 WHERE dept_id = ...」。常见做法是在静态校验阶段检查或改写谓词，或用带行级安全策略的数据库视图。
 
+<figure class="fig">
+<svg viewBox="0 0 760 254" class="dg" role="img" aria-label="图 2：生成的 SQL 执行前要通过的四道检查">
+<text class="th" x="380" y="28" text-anchor="middle">SQL 生成出来之后，还要过四道闸</text>
+<rect class="b3" x="20" y="62" width="165" height="56" rx="8"/>
+<text class="ts" x="102" y="80" text-anchor="middle" dominant-baseline="middle">① 语法解析</text>
+<text class="ts" x="102" y="100" text-anchor="middle" dominant-baseline="middle">解析不过直接退回</text>
+<line class="l" x1="185" y1="90" x2="203" y2="90" marker-end="url(#arr)"/>
+<rect class="b3" x="205" y="62" width="165" height="56" rx="8"/>
+<text class="ts" x="287" y="80" text-anchor="middle" dominant-baseline="middle">② 只读校验</text>
+<text class="ts" x="287" y="100" text-anchor="middle" dominant-baseline="middle">禁止增删改和 DDL</text>
+<line class="l" x1="370" y1="90" x2="388" y2="90" marker-end="url(#arr)"/>
+<rect class="b3" x="390" y="62" width="165" height="56" rx="8"/>
+<text class="ts" x="472" y="80" text-anchor="middle" dominant-baseline="middle">③ 表与列白名单</text>
+<text class="ts" x="472" y="100" text-anchor="middle" dominant-baseline="middle">只能碰语义层暴露的</text>
+<line class="l" x1="555" y1="90" x2="573" y2="90" marker-end="url(#arr)"/>
+<rect class="b2" x="575" y="62" width="165" height="56" rx="8"/>
+<text class="ts" x="657" y="80" text-anchor="middle" dominant-baseline="middle">④ 执行限制</text>
+<text class="ts" x="657" y="100" text-anchor="middle" dominant-baseline="middle">超时、行数、只读账号</text>
+<text class="ta" x="380" y="150" text-anchor="middle">最后一道是兜底：前三道都靠解析，而解析总有盲区</text>
+<rect class="bg" x="40" y="164" width="680" height="82" rx="9"/>
+<text class="th" x="380" y="184" text-anchor="middle">只读账号是最便宜也最有效的一道</text>
+<text class="ts" x="380" y="208" text-anchor="middle">前三道是程序逻辑，会有 bug，也可能被绕过</text>
+<text class="ts" x="380" y="230" text-anchor="middle">只读账号是数据库层面的约束，绕不过去</text>
+</svg>
+<figcaption>图 2：四道闸里最该先做的是第四道，因为它不依赖你的代码正确</figcaption>
+</figure>
+
 ## 五、自纠正循环
 
 执行报错（字段不存在、类型不匹配）时，可以把精简后的错误信息回填给模型让它改一次。但必须：

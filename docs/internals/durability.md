@@ -66,6 +66,26 @@ recovery(run_id):
 > [!CAUTION] 先写日志，再执行副作用
 > 若顺序反过来（先执行工具、后落事件），进程在两步之间崩溃，恢复时会认为工具没执行过而**再执行一次**。写前日志是持久化设计的第一原则，见 [工具运行时深入](#/internals/tool-runtime)。
 
+<figure class="fig">
+<svg viewBox="0 0 760 284" class="dg" role="img" aria-label="图 2：工具调用中途崩溃时三种投递语义的不同结果">
+<text class="th" x="380" y="28" text-anchor="middle">工具调用崩在中间，三种语义结果不同</text>
+<text class="ts" x="380" y="54" text-anchor="middle">场景：调用已发出，结果还没回来，进程崩了</text>
+<rect class="b3" x="40" y="76" width="190" height="36" rx="8"/>
+<text class="ts" x="135" y="94" text-anchor="middle" dominant-baseline="middle">至多一次</text>
+<text class="ta" x="250" y="99">恢复后不重发，可能漏掉这次操作</text>
+<rect class="b2" x="40" y="122" width="190" height="36" rx="8"/>
+<text class="ts" x="135" y="140" text-anchor="middle" dominant-baseline="middle">至少一次</text>
+<text class="ta" x="250" y="145">恢复后重发，可能重复下一次单</text>
+<rect class="b5" x="40" y="168" width="190" height="36" rx="8"/>
+<text class="ts" x="135" y="186" text-anchor="middle" dominant-baseline="middle">恰好一次</text>
+<text class="ta" x="250" y="191">靠幂等键去重，工具侧必须配合</text>
+<text class="ta" x="380" y="228" text-anchor="middle">框架侧只能做到至少一次，恰好一次要工具自己认幂等键</text>
+<rect class="bg" x="40" y="242" width="680" height="34" rx="9"/>
+<text class="ts" x="380" y="259" text-anchor="middle" dominant-baseline="middle">所以「写操作必须带幂等键」不是建议，是这套语义的前提</text>
+</svg>
+<figcaption>图 2：第三行的实现责任其实不在框架里，在工具里</figcaption>
+</figure>
+
 ## 三、数据模型
 
 ```text

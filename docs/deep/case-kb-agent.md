@@ -121,6 +121,26 @@ QueryLog(run_id, user_id, question_rewrite, filters, hit_chunk_ids, answer, cita
 > [!NOTE] 先答有据，再答完整
 > 有证据的部分先说清，缺证据的部分列出来，比为了「完整」而拼凑一段更像答案的文本可信。
 
+<figure class="fig">
+<svg viewBox="0 0 760 282" class="dg" role="img" aria-label="图 2：知识库中没有答案时的三种处理方式">
+<text class="th" x="380" y="28" text-anchor="middle">知识库里确实没有时，三种做法</text>
+<rect class="b4" x="40" y="62" width="190" height="38" rx="8"/>
+<text class="ts" x="135" y="81" text-anchor="middle" dominant-baseline="middle">硬编一个答案</text>
+<text class="ta" x="250" y="86">用户当场最满意，也最危险</text>
+<rect class="b3" x="40" y="108" width="190" height="38" rx="8"/>
+<text class="ts" x="135" y="127" text-anchor="middle" dominant-baseline="middle">直接说不知道</text>
+<text class="ta" x="250" y="132">安全，但体验差、投诉多</text>
+<rect class="b2" x="40" y="154" width="190" height="38" rx="8"/>
+<text class="ts" x="135" y="173" text-anchor="middle" dominant-baseline="middle">说不知道并给线索</text>
+<text class="ta" x="250" y="178">给出最接近的文档和转人工入口</text>
+<text class="ta" x="380" y="214" text-anchor="middle">第二种和第三种技术上一样，差别全在产品设计上</text>
+<rect class="bg" x="40" y="228" width="680" height="46" rx="9"/>
+<text class="ts" x="380" y="246" text-anchor="middle" dominant-baseline="middle">评测里要专门有一组「库里确实没有」的问题，看它会不会编</text>
+<text class="ts" x="380" y="266" text-anchor="middle" dominant-baseline="middle">这组题的通过率，比整体准确率更能说明能不能上线</text>
+</svg>
+<figcaption>图 2：第一种在准确率报表上看不出来，因为它答得很流畅</figcaption>
+</figure>
+
 ## 常见坑
 
 1. **只做向量检索**：编号、型号、制度条款号命中差。
