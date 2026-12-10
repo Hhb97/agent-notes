@@ -64,6 +64,33 @@ summary: 把「记忆」拆成会话内、跨会话与任务工作记忆三层�
 
 **业务事实与记忆要分开**：订单状态、账户余额这类实时数据属于业务系统，应走工具查询，而不是「记住」，见 [上下文、记忆与 RAG](#/basic/context-rag)。
 
+<figure class="fig">
+<svg viewBox="0 0 760 290" class="dg" role="img" aria-label="图 2：两条互相矛盾的记忆同时被检索到时的三种处理策略">
+<text class="th" x="380" y="28" text-anchor="middle">两条记忆打架时，取哪一条</text>
+<rect class="b1" x="60" y="62" width="280" height="44" rx="8"/>
+<text class="ts" x="200" y="80" text-anchor="middle" dominant-baseline="middle">3 月写入：我住北京</text>
+<text class="ts" x="200" y="98" text-anchor="middle" dominant-baseline="middle">提过很多次，但旧</text>
+<rect class="b3" x="420" y="62" width="280" height="44" rx="8"/>
+<text class="ts" x="560" y="80" text-anchor="middle" dominant-baseline="middle">9 月写入：我搬到上海了</text>
+<text class="ts" x="560" y="98" text-anchor="middle" dominant-baseline="middle">较新，但只提过一次</text>
+<line class="la" x1="200" y1="106" x2="330" y2="134" marker-end="url(#arr-a)"/>
+<line class="la" x1="560" y1="106" x2="430" y2="134" marker-end="url(#arr-a)"/>
+<rect class="b5" x="250" y="138" width="260" height="40" rx="8"/>
+<text class="ts" x="380" y="158" text-anchor="middle" dominant-baseline="middle">装配时两条都被检索到</text>
+<rect class="bg" x="40" y="190" width="220" height="54" rx="9"/>
+<text class="ts" x="150" y="208" text-anchor="middle">按时间取新的</text>
+<text class="ts" x="150" y="228" text-anchor="middle">简单，但误写会覆盖对的</text>
+<rect class="bg" x="270" y="190" width="220" height="54" rx="9"/>
+<text class="ts" x="380" y="208" text-anchor="middle">两条都交给模型</text>
+<text class="ts" x="380" y="228" text-anchor="middle">它自己判断，但会犹豫</text>
+<rect class="bg" x="500" y="190" width="220" height="54" rx="9"/>
+<text class="ts" x="610" y="208" text-anchor="middle">写入时就合并</text>
+<text class="ts" x="610" y="228" text-anchor="middle">最干净，但多一次调用</text>
+<text class="ta" x="380" y="266" text-anchor="middle">没有免费的选项，先决定「记错」和「记不全」哪个更糟</text>
+</svg>
+<figcaption>图 2：冲突不是异常，是有记忆的系统一定会遇到的常态</figcaption>
+</figure>
+
 ## 四、隔离边界
 
 | 维度 | 要求 |

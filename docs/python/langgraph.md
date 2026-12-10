@@ -76,6 +76,31 @@ summary: 把 LangGraph 的四个核心词（State、Node、Edge、Checkpointer�
 | 过程回放 | 靠日志猜 | 查看任意时刻 State |
 | 学习成本 | 低 | 较高（节点、reducer、状态模式） |
 
+<figure class="fig">
+<svg viewBox="0 0 760 282" class="dg" role="img" aria-label="图 2：检查点让执行可以中断并在之后恢复">
+<text class="th" x="380" y="28" text-anchor="middle">检查点让「暂停到明天再继续」成为可能</text>
+<rect class="b1" x="30" y="62" width="130" height="40" rx="8"/>
+<text class="ts" x="95" y="82" text-anchor="middle" dominant-baseline="middle">节点 A</text>
+<line class="l" x1="160" y1="82" x2="178" y2="82" marker-end="url(#arr)"/>
+<rect class="b1" x="180" y="62" width="130" height="40" rx="8"/>
+<text class="ts" x="245" y="82" text-anchor="middle" dominant-baseline="middle">节点 B</text>
+<line class="l" x1="310" y1="82" x2="328" y2="82" marker-end="url(#arr)"/>
+<rect class="b4" x="330" y="62" width="130" height="40" rx="8"/>
+<text class="ts" x="395" y="82" text-anchor="middle" dominant-baseline="middle">中断点</text>
+<line class="la" x1="395" y1="102" x2="395" y2="130" marker-end="url(#arr-a)"/>
+<rect class="b5" x="280" y="134" width="230" height="40" rx="8"/>
+<text class="ts" x="395" y="154" text-anchor="middle" dominant-baseline="middle">状态写进检查点存储</text>
+<line class="la" x1="510" y1="150" x2="600" y2="106" marker-end="url(#arr-a)"/>
+<rect class="b2" x="560" y="62" width="170" height="40" rx="8"/>
+<text class="ts" x="645" y="82" text-anchor="middle" dominant-baseline="middle">审批后继续执行</text>
+<text class="ts" x="380" y="196" text-anchor="middle">进程重启、换一台机器、隔一天再回来，都能接上</text>
+<text class="ta" x="380" y="226" text-anchor="middle">靠的是状态存在图外面，而不是留在内存里</text>
+<rect class="bg" x="40" y="240" width="680" height="34" rx="9"/>
+<text class="ts" x="380" y="257" text-anchor="middle" dominant-baseline="middle">没有检查点的图，只是换了种写法的函数调用</text>
+</svg>
+<figcaption>图 2：图编排值不值得上，主要就看要不要这个能力</figcaption>
+</figure>
+
 ## 四、什么时候不该用
 
 - 一问一答、只调一两个工具 → [最小循环](#/python/minimal-loop) 更直接。

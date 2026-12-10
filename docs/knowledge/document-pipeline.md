@@ -60,6 +60,32 @@ summary: 讲清 RAG 离线段最容易被低估的一环：不同格式文档的
 
 **经验顺序**：按结构切 → 太长再二次切 → 需要完整语境时上父子块 → 最后才考虑固定长度兜底。切分粒度要用评测集验证，别凭感觉，见 [检索优化](#/knowledge/retrieval-advanced)。
 
+<figure class="fig">
+<svg viewBox="0 0 760 284" class="dg" role="img" aria-label="图 2：切块过小与过大各自损失什么">
+<text class="th" x="380" y="28" text-anchor="middle">块切多大，是在两种损失之间选</text>
+<rect class="bg" x="27" y="56" width="226" height="130" rx="10"/>
+<text class="th" x="140" y="78" text-anchor="middle">太小，约 100 字</text>
+<text class="ts" x="140" y="106" text-anchor="middle">召回很准</text>
+<text class="ts" x="140" y="128" text-anchor="middle">但上下文不完整</text>
+<text class="ta" x="140" y="160" text-anchor="middle">模型拼不出答案</text>
+<rect class="bg" x="267" y="56" width="226" height="130" rx="10"/>
+<text class="th" x="380" y="78" text-anchor="middle">适中，300 到 600 字</text>
+<text class="ts" x="380" y="106" text-anchor="middle">一段话的完整意思</text>
+<text class="ts" x="380" y="128" text-anchor="middle">大多数场景的起点</text>
+<text class="ta" x="380" y="160" text-anchor="middle">甜点区</text>
+<rect class="bg" x="507" y="56" width="226" height="130" rx="10"/>
+<text class="th" x="620" y="78" text-anchor="middle">太大，约 2000 字</text>
+<text class="ts" x="620" y="106" text-anchor="middle">上下文很完整</text>
+<text class="ts" x="620" y="128" text-anchor="middle">一块里混了几个主题</text>
+<text class="ta" x="620" y="160" text-anchor="middle">相关性被稀释</text>
+<text class="ta" x="380" y="216" text-anchor="middle">没有通用最优值，只能拿自己的问题集跑一遍对比</text>
+<rect class="bg" x="40" y="230" width="680" height="46" rx="9"/>
+<text class="ts" x="380" y="248" text-anchor="middle" dominant-baseline="middle">父子分块是个折中：按小块检索，命中后返回它所在的大块</text>
+<text class="ts" x="380" y="268" text-anchor="middle" dominant-baseline="middle">用索引体积换回上下文完整性，多数场景值得这笔钱</text>
+</svg>
+<figcaption>图 2：两头都有损失，所以这个数只能量出来，不能抄</figcaption>
+</figure>
+
 ## 四、元数据设计
 
 ```text

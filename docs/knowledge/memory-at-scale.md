@@ -132,6 +132,36 @@ summary: 高并发下的会话记忆优化：读写放大从哪来、四层记�
 > [!NOTE] 优化顺序别反了
 > 先做隔离键和幂等，再做缓存与合并。反过来做，只是更快地把错误数据传播出去。
 
+<figure class="fig">
+<svg viewBox="0 0 760 276" class="dg" role="img" aria-label="图 2：不做写合并时记忆库规模的增长推算">
+<text class="th" x="380" y="28" text-anchor="middle">不做写合并，记忆库是这样涨的</text>
+<rect class="b1" x="40" y="62" width="140" height="44" rx="8"/>
+<text class="ts" x="110" y="78" text-anchor="middle" dominant-baseline="middle">10 万 DAU</text>
+<text class="ts" x="110" y="96" text-anchor="middle" dominant-baseline="middle">活跃用户</text>
+<text class="ts" x="195" y="84" text-anchor="middle" dominant-baseline="middle">×</text>
+<rect class="b2" x="210" y="62" width="140" height="44" rx="8"/>
+<text class="ts" x="280" y="78" text-anchor="middle" dominant-baseline="middle">8 轮</text>
+<text class="ts" x="280" y="96" text-anchor="middle" dominant-baseline="middle">人均对话</text>
+<text class="ts" x="365" y="84" text-anchor="middle" dominant-baseline="middle">×</text>
+<rect class="b3" x="380" y="62" width="140" height="44" rx="8"/>
+<text class="ts" x="450" y="78" text-anchor="middle" dominant-baseline="middle">2 条</text>
+<text class="ts" x="450" y="96" text-anchor="middle" dominant-baseline="middle">每轮写入</text>
+<text class="ts" x="535" y="84" text-anchor="middle" dominant-baseline="middle">=</text>
+<rect class="b4" x="550" y="62" width="170" height="44" rx="8"/>
+<text class="ts" x="635" y="78" text-anchor="middle" dominant-baseline="middle">160 万条每天</text>
+<text class="ts" x="635" y="96" text-anchor="middle" dominant-baseline="middle">写入量</text>
+<line class="la" x1="380" y1="110" x2="380" y2="132" marker-end="url(#arr-a)"/>
+<rect class="b5" x="210" y="136" width="340" height="46" rx="9"/>
+<text class="th" x="380" y="154" text-anchor="middle">一年 5.8 亿条</text>
+<text class="ts" x="380" y="174" text-anchor="middle">而真正有用的可能不到百分之一</text>
+<text class="ta" x="380" y="208" text-anchor="middle">写合并的作用不是省存储，是让检索还能准</text>
+<rect class="bg" x="40" y="222" width="680" height="46" rx="9"/>
+<text class="ts" x="380" y="240" text-anchor="middle" dominant-baseline="middle">库里九成九是噪声时，再好的召回也只是在噪声里挑</text>
+<text class="ts" x="380" y="260" text-anchor="middle" dominant-baseline="middle">所以写侧要去重、合并、设过期，而不是只在读侧加重排</text>
+</svg>
+<figcaption>图 2：记忆系统的质量上限，在写入那一刻就定了</figcaption>
+</figure>
+
 ## 七、什么时候不该优化
 
 - 日活几百、单用户单会话：直接数据库读写更简单，缓存和队列的维护成本收不回来。

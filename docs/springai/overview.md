@@ -102,6 +102,28 @@ spring:
 > [!TIP] 学习顺序建议
 > ① 跑通一次 `.prompt().user().call().content()` → ② 加一个 `@Tool` → ③ 加 `ChatMemory` → ④ 加 RAG → ⑤ 接 MCP。每步只加一个变量，出错时容易定位。
 
+<figure class="fig">
+<svg viewBox="0 0 760 292" class="dg" role="img" aria-label="图 2：更换模型厂商时抽象层能挡住和挡不住的改动">
+<text class="th" x="380" y="28" text-anchor="middle">换一家模型厂商，抽象层挡住了哪些改动</text>
+<rect class="bg" x="30" y="52" width="330" height="160" rx="10"/>
+<text class="th" x="195" y="74" text-anchor="middle">抽象层挡住了</text>
+<text class="ts" x="195" y="104" text-anchor="middle">调用 API 的写法</text>
+<text class="ts" x="195" y="128" text-anchor="middle">消息与响应的结构</text>
+<text class="ts" x="195" y="152" text-anchor="middle">工具调用的封装方式</text>
+<text class="ta" x="195" y="184" text-anchor="middle">换个依赖和配置就行</text>
+<rect class="bg" x="400" y="52" width="330" height="160" rx="10"/>
+<text class="th" x="565" y="74" text-anchor="middle">抽象层挡不住</text>
+<text class="ts" x="565" y="104" text-anchor="middle">同一段提示词的效果差异</text>
+<text class="ts" x="565" y="128" text-anchor="middle">上下文窗口与价格</text>
+<text class="ts" x="565" y="152" text-anchor="middle">各家独有的能力</text>
+<text class="ta" x="565" y="184" text-anchor="middle">这些都要重新评测</text>
+<text class="ta" x="380" y="236" text-anchor="middle">抽象层省的是改代码的时间，不是重新验证的时间</text>
+<rect class="bg" x="40" y="250" width="680" height="34" rx="9"/>
+<text class="ts" x="380" y="267" text-anchor="middle" dominant-baseline="middle">「一行配置换模型」是真的，换完要不要重调提示词是另一回事</text>
+</svg>
+<figcaption>图 2：右边那一列，才是换厂商真正的工作量</figcaption>
+</figure>
+
 ## 深化：抽象层级的选择
 
 Spring AI 的抽象是分层的，选错层级会写出很多没必要的代码：

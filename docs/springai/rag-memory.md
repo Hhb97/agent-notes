@@ -113,6 +113,28 @@ ChatMemory、RAG、MCP、Advisor 都在往一次请求里加东西，但职责�
 > [!TIP] 按失效方式分类
 > 问自己「这条信息什么时候该消失」，就能判断它该放记忆、检索结果还是提示词常量。
 
+<figure class="fig">
+<svg viewBox="0 0 760 302" class="dg" role="img" aria-label="图 2：记忆、RAG、工具与微调各自回答哪一类问题">
+<text class="th" x="380" y="28" text-anchor="middle">四件事的边界：问题不同，答案不同</text>
+<rect class="b1" x="40" y="62" width="170" height="34" rx="8"/>
+<text class="ts" x="125" y="79" text-anchor="middle" dominant-baseline="middle">ChatMemory</text>
+<text class="ta" x="230" y="84">这次会话里说过什么</text>
+<rect class="b2" x="40" y="104" width="170" height="34" rx="8"/>
+<text class="ts" x="125" y="121" text-anchor="middle" dominant-baseline="middle">RAG</text>
+<text class="ta" x="230" y="126">知识库里写了什么</text>
+<rect class="b3" x="40" y="146" width="170" height="34" rx="8"/>
+<text class="ts" x="125" y="163" text-anchor="middle" dominant-baseline="middle">Tool 与 MCP</text>
+<text class="ta" x="230" y="168">系统里此刻的真实数据</text>
+<rect class="b5" x="40" y="188" width="170" height="34" rx="8"/>
+<text class="ts" x="125" y="205" text-anchor="middle" dominant-baseline="middle">微调</text>
+<text class="ta" x="230" y="210">改变模型的说话方式和风格</text>
+<text class="ta" x="380" y="246" text-anchor="middle">拿 RAG 去答「我刚才说的那个订单」，必然答不对</text>
+<rect class="bg" x="40" y="260" width="680" height="34" rx="9"/>
+<text class="ts" x="380" y="277" text-anchor="middle" dominant-baseline="middle">分不清这四件事，就会有「知识库里明明有，它却说不知道」</text>
+</svg>
+<figcaption>图 2：选错一件，表现是「模型不行」，其实是接错了数据源</figcaption>
+</figure>
+
 ## 常见坑
 
 1. **把 RAG 当实时查询**：订单、库存、余额应走 `@Tool` 调接口。

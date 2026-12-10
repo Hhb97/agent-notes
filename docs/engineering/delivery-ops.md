@@ -85,6 +85,28 @@ summary: 讲清 Agent 上线后的交付与运维：配置与密钥分层、提�
 
 告警要能定位到 **run_id**，并附最近的发布物版本变更，否则「昨晚变差了」很难归因，见 [可观测性](#/engineering/observability)。
 
+<figure class="fig">
+<svg viewBox="0 0 760 292" class="dg" role="img" aria-label="图 2：哪些改动必须走发布流程，哪些可以热更新">
+<text class="th" x="380" y="28" text-anchor="middle">改什么要走发布，改什么可以热更</text>
+<rect class="bg" x="30" y="52" width="330" height="160" rx="10"/>
+<text class="th" x="195" y="74" text-anchor="middle">必须走发布流程</text>
+<text class="ts" x="195" y="104" text-anchor="middle">工具的实现与权限</text>
+<text class="ts" x="195" y="128" text-anchor="middle">模型调用的编排逻辑</text>
+<text class="ts" x="195" y="152" text-anchor="middle">输出 schema 的结构</text>
+<text class="ta" x="195" y="184" text-anchor="middle">改错了是功能故障</text>
+<rect class="bg" x="400" y="52" width="330" height="160" rx="10"/>
+<text class="th" x="565" y="74" text-anchor="middle">可以热更，但要有审计</text>
+<text class="ts" x="565" y="104" text-anchor="middle">提示词文本</text>
+<text class="ts" x="565" y="128" text-anchor="middle">模型与温度等参数</text>
+<text class="ts" x="565" y="152" text-anchor="middle">检索的条数与阈值</text>
+<text class="ta" x="565" y="184" text-anchor="middle">改错了是质量劣化</text>
+<text class="ta" x="380" y="236" text-anchor="middle">右边这列更危险：改一下立刻生效，而且不一定有人发现</text>
+<rect class="bg" x="40" y="250" width="680" height="34" rx="9"/>
+<text class="ts" x="380" y="267" text-anchor="middle" dominant-baseline="middle">所以热更那一列也要有版本号、有操作人、有一键回滚</text>
+</svg>
+<figcaption>图 2：质量劣化没有堆栈，只能靠版本记录倒查</figcaption>
+</figure>
+
 ## 深化：配置与灰度的两条纪律
 
 第一，密钥与提示词模板必须分离。改一句文案不该触发密钥轮换，轮换密钥也不该改动业务配置。

@@ -101,6 +101,29 @@ cases = [
 > [!NOTE] 先固定随机性
 > 评测时把温度调低或固定种子，否则同一份样本两次跑出的差异分不清是回归还是随机波动。
 
+<figure class="fig">
+<svg viewBox="0 0 760 272" class="dg" role="img" aria-label="图 2：结构化输出、RAG 与评测共用同一份标注样例">
+<text class="th" x="380" y="28" text-anchor="middle">三段共用一份数据，才形成闭环</text>
+<rect class="b1" x="40" y="62" width="190" height="44" rx="8"/>
+<text class="ts" x="135" y="80" text-anchor="middle" dominant-baseline="middle">结构化输出</text>
+<text class="ts" x="135" y="98" text-anchor="middle" dominant-baseline="middle">期望答案就是 schema</text>
+<rect class="b2" x="530" y="62" width="190" height="44" rx="8"/>
+<text class="ts" x="625" y="80" text-anchor="middle" dominant-baseline="middle">RAG</text>
+<text class="ts" x="625" y="98" text-anchor="middle" dominant-baseline="middle">依据就是该召回的片段</text>
+<rect class="b5" x="280" y="100" width="200" height="50" rx="9"/>
+<text class="ts" x="380" y="118" text-anchor="middle" dominant-baseline="middle">一份标注样例</text>
+<text class="ts" x="380" y="138" text-anchor="middle" dominant-baseline="middle">问题、期望答案、依据</text>
+<line class="la" x1="230" y1="88" x2="276" y2="108" marker-end="url(#arr-a)"/>
+<line class="la" x1="530" y1="88" x2="484" y2="108" marker-end="url(#arr-a)"/>
+<line class="la" x1="380" y1="150" x2="380" y2="186" marker-end="url(#arr-a)"/>
+<rect class="b3" x="285" y="190" width="190" height="44" rx="8"/>
+<text class="ts" x="380" y="208" text-anchor="middle" dominant-baseline="middle">评测</text>
+<text class="ts" x="380" y="226" text-anchor="middle" dominant-baseline="middle">直接拿它跑分</text>
+<text class="ta" x="380" y="258" text-anchor="middle">没有这份数据，三段各做各的，谁也验证不了谁</text>
+</svg>
+<figcaption>图 2：这份样例一开始只要二三十条，但必须真的有</figcaption>
+</figure>
+
 ## 常见坑
 
 1. **手工解析模型 JSON**：格式漂移就崩，应改用类型化输出。

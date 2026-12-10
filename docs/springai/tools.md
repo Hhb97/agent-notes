@@ -105,6 +105,34 @@ OrderSummary summary = chatClient.prompt()
 
 工具描述是写给模型看的：说清「什么时候用」比「怎么实现」重要。结构化输出和工具调用也别放在同一个回合里竞争，否则模型可能两件事都做一半。
 
+<figure class="fig">
+<svg viewBox="0 0 760 274" class="dg" role="img" aria-label="图 2：一个方法变成可用工具要通过的四道校验">
+<text class="th" x="380" y="28" text-anchor="middle">一个 Java 方法变成工具，要过四道</text>
+<rect class="b1" x="20" y="62" width="165" height="56" rx="8"/>
+<text class="ts" x="102" y="80" text-anchor="middle" dominant-baseline="middle">① 能不能被发现</text>
+<text class="ts" x="102" y="100" text-anchor="middle" dominant-baseline="middle">注册到了没有</text>
+<line class="l" x1="185" y1="90" x2="203" y2="90" marker-end="url(#arr)"/>
+<rect class="b2" x="205" y="62" width="165" height="56" rx="8"/>
+<text class="ts" x="287" y="80" text-anchor="middle" dominant-baseline="middle">② schema 对不对</text>
+<text class="ts" x="287" y="100" text-anchor="middle" dominant-baseline="middle">参数名与类型</text>
+<line class="l" x1="370" y1="90" x2="388" y2="90" marker-end="url(#arr)"/>
+<rect class="b3" x="390" y="62" width="165" height="56" rx="8"/>
+<text class="ts" x="472" y="80" text-anchor="middle" dominant-baseline="middle">③ 描述够不够</text>
+<text class="ts" x="472" y="100" text-anchor="middle" dominant-baseline="middle">模型凭它选工具</text>
+<line class="l" x1="555" y1="90" x2="573" y2="90" marker-end="url(#arr)"/>
+<rect class="b5" x="575" y="62" width="165" height="56" rx="8"/>
+<text class="ts" x="657" y="80" text-anchor="middle" dominant-baseline="middle">④ 执行安不安全</text>
+<text class="ts" x="657" y="100" text-anchor="middle" dominant-baseline="middle">鉴权与幂等</text>
+<text class="ta" x="380" y="150" text-anchor="middle">前两道编译期能发现，后两道只有模型用错了才会暴露</text>
+<rect class="bg" x="40" y="166" width="680" height="100" rx="9"/>
+<text class="th" x="380" y="186" text-anchor="middle">最常见的两种失败</text>
+<text class="ts" x="380" y="210" text-anchor="middle">注册了但没写描述：模型看得见它，不知道什么时候该用</text>
+<text class="ts" x="380" y="232" text-anchor="middle">参数用 Map 或自由字符串：schema 没有约束力，模型乱填</text>
+<text class="ts" x="380" y="254" text-anchor="middle">两种都不报错，只会表现为「这模型好像有点笨」</text>
+</svg>
+<figcaption>图 2：后两道没有编译器帮你，只能靠评测集发现</figcaption>
+</figure>
+
 ## 常见坑
 
 1. **`@Tool` 方法写了却没注册**：模型看不到工具，表现为「它老实说自己查不了」。

@@ -91,6 +91,29 @@ summary: 把检索拆成六个可优化的环节，讲清查询改写、混合�
 > [!NOTE] 召回是上限，排序只是逼近
 > 正确片段没进候选集，重排再强也救不回来。先保召回，再谈排序。
 
+<figure class="fig">
+<svg viewBox="0 0 760 294" class="dg" role="img" aria-label="图 2：检索流水线每增加一环带来的延迟与召回变化">
+<text class="th" x="380" y="28" text-anchor="middle">每加一环，召回质量和延迟一起涨</text>
+<text class="ts" x="24" y="76" dominant-baseline="middle">只做向量召回</text>
+<rect class="b2" x="190" y="62" width="35" height="28" rx="5"/>
+<text class="ts" x="233" y="76" dominant-baseline="middle">50 ms · 召回 0.62</text>
+<text class="ts" x="24" y="114" dominant-baseline="middle">加关键词混合</text>
+<rect class="b2" x="190" y="100" width="49" height="28" rx="5"/>
+<text class="ts" x="247" y="114" dominant-baseline="middle">70 ms · 召回 0.74</text>
+<text class="ts" x="24" y="152" dominant-baseline="middle">加重排模型</text>
+<rect class="b3" x="190" y="138" width="133" height="28" rx="5"/>
+<text class="ts" x="331" y="152" dominant-baseline="middle">190 ms · 召回 0.86</text>
+<text class="ts" x="24" y="190" dominant-baseline="middle">加查询改写</text>
+<rect class="b4" x="190" y="176" width="413" height="28" rx="5"/>
+<text class="ts" x="611" y="190" dominant-baseline="middle">590 ms · 召回 0.89</text>
+<text class="ta" x="380" y="226" text-anchor="middle">最后那一环：延迟翻了三倍，召回只多了 0.03</text>
+<rect class="bg" x="40" y="240" width="680" height="46" rx="9"/>
+<text class="ts" x="380" y="258" text-anchor="middle" dominant-baseline="middle">加环节之前先问：这一环在你的问题集上值多少个点</text>
+<text class="ts" x="380" y="278" text-anchor="middle" dominant-baseline="middle">答不上来就说明没有评测集，那加什么都是碰运气</text>
+</svg>
+<figcaption>图 2：数字是示意，但「最后一环最不划算」这个形状很常见</figcaption>
+</figure>
+
 ## 常见坑
 
 1. **权限后置**：越权片段已进入上下文。

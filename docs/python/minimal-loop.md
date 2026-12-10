@@ -95,6 +95,32 @@ def query_order_status(order_id: str) -> str:
 > [!WARNING] 最常见的失败原因不是代码
 > 工具描述空着、参数名含糊、把多个动作塞进一个工具——这些都会让模型选错工具或编错参数。排查时先打印**实际发出去的工具清单**，见 [核心循环与工具调用](#/basic/loop)。
 
+<figure class="fig">
+<svg viewBox="0 0 760 284" class="dg" role="img" aria-label="图 2：工具 schema 的三种写法及其维护成本">
+<text class="th" x="380" y="28" text-anchor="middle">工具 schema 的三种写法，维护成本差很多</text>
+<rect class="bg" x="27" y="56" width="226" height="130" rx="10"/>
+<text class="th" x="140" y="78" text-anchor="middle">手写字典</text>
+<text class="ts" x="140" y="106" text-anchor="middle">最直观，零依赖</text>
+<text class="ts" x="140" y="128" text-anchor="middle">改签名要记得改两处</text>
+<text class="ta" x="140" y="160" text-anchor="middle">很快就会对不上</text>
+<rect class="bg" x="267" y="56" width="226" height="130" rx="10"/>
+<text class="th" x="380" y="78" text-anchor="middle">从函数签名生成</text>
+<text class="ts" x="380" y="106" text-anchor="middle">读类型注解自动生成</text>
+<text class="ts" x="380" y="128" text-anchor="middle">改一处就够</text>
+<text class="ta" x="380" y="160" text-anchor="middle">复杂类型容易翻车</text>
+<rect class="bg" x="507" y="56" width="226" height="130" rx="10"/>
+<text class="th" x="620" y="78" text-anchor="middle">Pydantic 模型</text>
+<text class="ts" x="620" y="106" text-anchor="middle">类型本身就是 schema</text>
+<text class="ts" x="620" y="128" text-anchor="middle">顺带拿到参数校验</text>
+<text class="ta" x="620" y="160" text-anchor="middle">多一个依赖</text>
+<text class="ta" x="380" y="216" text-anchor="middle">真正的坑不是写法，是改了函数忘了改 schema</text>
+<rect class="bg" x="40" y="230" width="680" height="46" rx="9"/>
+<text class="ts" x="380" y="248" text-anchor="middle" dominant-baseline="middle">模型按 schema 填参数，它和实现对不上时模型永远填错</text>
+<text class="ts" x="380" y="268" text-anchor="middle" dominant-baseline="middle">所以 schema 要从实现里生成，不要手工同步两份</text>
+</svg>
+<figcaption>图 2：三种写法的差别，全在「会不会忘了同步」这一点上</figcaption>
+</figure>
+
 ## 三、三个容易被忽略的细节
 
 - **`tool_call_id` 要对得上**：一轮里可能有多个工具调用，结果必须和请求一一对应，否则模型会混淆。

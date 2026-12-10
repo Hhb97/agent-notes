@@ -69,6 +69,31 @@ summary: 给 Python 侧框架画一张分层地图，说明各自管哪一层、
 
 **别在挑框架上花一周**：先用 [不用框架的最小 Agent 循环](#/python/minimal-loop) 把原理跑通，再按上面两个问题做选择，依据会清楚得多。
 
+<figure class="fig">
+<svg viewBox="0 0 760 272" class="dg" role="img" aria-label="图 2：用两个问题判断该手写循环还是上框架">
+<text class="th" x="380" y="28" text-anchor="middle">两个问题就能定下用不用框架</text>
+<rect class="b1" x="250" y="56" width="260" height="36" rx="8"/>
+<text class="ts" x="380" y="74" text-anchor="middle" dominant-baseline="middle">需要暂停、恢复、人工审批吗</text>
+<line class="la" x1="430" y1="92" x2="600" y2="120" marker-end="url(#arr-a)"/>
+<rect class="b5" x="500" y="124" width="240" height="40" rx="8"/>
+<text class="ts" x="620" y="138" text-anchor="middle" dominant-baseline="middle">需要</text>
+<text class="ts" x="620" y="154" text-anchor="middle" dominant-baseline="middle">上图编排，比如 LangGraph</text>
+<line class="la" x1="330" y1="92" x2="180" y2="120" marker-end="url(#arr-a)"/>
+<rect class="b1" x="40" y="124" width="280" height="36" rx="8"/>
+<text class="ts" x="180" y="142" text-anchor="middle" dominant-baseline="middle">工具很多、流程会分叉吗</text>
+<line class="la" x1="120" y1="160" x2="90" y2="192" marker-end="url(#arr-a)"/>
+<rect class="b2" x="30" y="196" width="220" height="40" rx="8"/>
+<text class="ts" x="140" y="210" text-anchor="middle" dominant-baseline="middle">是</text>
+<text class="ts" x="140" y="226" text-anchor="middle" dominant-baseline="middle">轻量框架，省掉样板</text>
+<line class="la" x1="240" y1="160" x2="300" y2="192" marker-end="url(#arr-a)"/>
+<rect class="b3" x="270" y="196" width="220" height="40" rx="8"/>
+<text class="ts" x="380" y="210" text-anchor="middle" dominant-baseline="middle">否</text>
+<text class="ts" x="380" y="226" text-anchor="middle" dominant-baseline="middle">手写循环就够了</text>
+<text class="ta" x="380" y="258" text-anchor="middle">从最底层开始，等真的被样板代码烦到了再上框架</text>
+</svg>
+<figcaption>图 2：先回答这两个问题，再去比较框架的功能清单</figcaption>
+</figure>
+
 ## 四、环境与依赖
 
 ```bash

@@ -88,6 +88,25 @@ export LLM_API_KEY="sk-..."        # Windows PowerShell: $env:LLM_API_KEY = "sk-
 > [!NOTE] 日志要脱敏
 > 「打印实际请求」很容易把密钥、用户隐私、内部资料一起打出来。本地可放宽，提交到共享环境前必须脱敏，见 [评测、可观测与安全边界](#/basic/eval-safety)。
 
+<figure class="fig">
+<svg viewBox="0 0 760 282" class="dg" role="img" aria-label="图 2：把失败的多步运行逐层剥成最小可复现">
+<text class="th" x="380" y="28" text-anchor="middle">调不动的时候，先把问题降一维</text>
+<rect class="b4" x="40" y="62" width="680" height="34" rx="8"/>
+<text class="ts" x="380" y="79" text-anchor="middle" dominant-baseline="middle">① 完整 Agent 跑，十步里某一步错了</text>
+<line class="la" x1="380" y1="96" x2="380" y2="110" marker-end="url(#arr-a)"/>
+<rect class="b3" x="100" y="114" width="560" height="34" rx="8"/>
+<text class="ts" x="380" y="131" text-anchor="middle" dominant-baseline="middle">② 固定前面几步的输出，只跑出错那一步</text>
+<line class="la" x1="380" y1="148" x2="380" y2="162" marker-end="url(#arr-a)"/>
+<rect class="b2" x="160" y="166" width="440" height="34" rx="8"/>
+<text class="ts" x="380" y="183" text-anchor="middle" dominant-baseline="middle">③ 把那一步的输入抄下来，单独调一次模型</text>
+<line class="la" x1="380" y1="200" x2="380" y2="214" marker-end="url(#arr-a)"/>
+<rect class="b1" x="220" y="218" width="320" height="34" rx="8"/>
+<text class="ts" x="380" y="235" text-anchor="middle" dominant-baseline="middle">④ 只剩一段提示词和一次调用</text>
+<text class="ta" x="380" y="266" text-anchor="middle">降到第四层，问题通常一眼就能看出来</text>
+</svg>
+<figcaption>图 2：每降一层都要能复现原来的错，否则是降错了方向</figcaption>
+</figure>
+
 ## 深化：先降维，再调试
 
 Agent 的 bug 横跨模型、循环、工具和上下文，直接看最终输出很难定位。按顺序降维：

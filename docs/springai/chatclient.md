@@ -116,6 +116,42 @@ Advisor 是环绕式拦截，注册顺序直接影响谁能看到什么内容：
 > [!NOTE] 别让 Advisor 互相改写
 > 两个都改写提示词的 Advisor 叠加时，后一个看到的是前一个的输出。顺序换一下，结果可能完全不同。
 
+<figure class="fig">
+<svg viewBox="0 0 760 290" class="dg" role="img" aria-label="图 2：记忆 Advisor 与 RAG Advisor 顺序不同导致的结果差异">
+<text class="th" x="380" y="28" text-anchor="middle">同样两个 Advisor，换个顺序结果不一样</text>
+<text class="ts" x="24" y="86" dominant-baseline="middle">顺序 A</text>
+<rect class="b1" x="90" y="62" width="160" height="44" rx="8"/>
+<text class="ts" x="170" y="80" text-anchor="middle" dominant-baseline="middle">记忆 Advisor</text>
+<text class="ts" x="170" y="98" text-anchor="middle" dominant-baseline="middle">先把历史塞进去</text>
+<line class="l" x1="250" y1="84" x2="268" y2="84" marker-end="url(#arr)"/>
+<rect class="b2" x="270" y="62" width="160" height="44" rx="8"/>
+<text class="ts" x="350" y="80" text-anchor="middle" dominant-baseline="middle">RAG Advisor</text>
+<text class="ts" x="350" y="98" text-anchor="middle" dominant-baseline="middle">带着历史去检索</text>
+<line class="l" x1="430" y1="84" x2="448" y2="84" marker-end="url(#arr)"/>
+<rect class="b3" x="450" y="62" width="120" height="44" rx="8"/>
+<text class="ts" x="510" y="84" text-anchor="middle" dominant-baseline="middle">模型</text>
+<text class="ta" x="660" y="86" text-anchor="middle">检索更准</text>
+<line class="ld" x1="24" y1="120" x2="736" y2="120"/>
+<text class="ts" x="24" y="166" dominant-baseline="middle">顺序 B</text>
+<rect class="b2" x="90" y="142" width="160" height="44" rx="8"/>
+<text class="ts" x="170" y="160" text-anchor="middle" dominant-baseline="middle">RAG Advisor</text>
+<text class="ts" x="170" y="178" text-anchor="middle" dominant-baseline="middle">此时还没有历史</text>
+<line class="l" x1="250" y1="164" x2="268" y2="164" marker-end="url(#arr)"/>
+<rect class="b1" x="270" y="142" width="160" height="44" rx="8"/>
+<text class="ts" x="350" y="160" text-anchor="middle" dominant-baseline="middle">记忆 Advisor</text>
+<text class="ts" x="350" y="178" text-anchor="middle" dominant-baseline="middle">再补历史进来</text>
+<line class="l" x1="430" y1="164" x2="448" y2="164" marker-end="url(#arr)"/>
+<rect class="b3" x="450" y="142" width="120" height="44" rx="8"/>
+<text class="ts" x="510" y="164" text-anchor="middle" dominant-baseline="middle">模型</text>
+<text class="ta" x="660" y="166" text-anchor="middle">可能漏检索</text>
+<text class="ta" x="380" y="222" text-anchor="middle">指代问题（比如「它多少钱」）只有带上历史才检索得对</text>
+<rect class="bg" x="40" y="236" width="680" height="46" rx="9"/>
+<text class="ts" x="380" y="254" text-anchor="middle" dominant-baseline="middle">所以顺序不是风格问题：记忆要排在检索之前</text>
+<text class="ts" x="380" y="274" text-anchor="middle" dominant-baseline="middle">Advisor 链和 Filter 链一样，order 值是接口的一部分</text>
+</svg>
+<figcaption>图 2：顺序 B 能跑通、不报错，只是答得不对</figcaption>
+</figure>
+
 ## 常见坑
 
 1. **`.call()` 与 `.stream()` 混用**：返回类型不同，编译或运行时行为都不一样。

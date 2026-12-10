@@ -105,6 +105,36 @@ def get_orders(session) -> list:
 > [!IMPORTANT] 「工具清单」本身就是权限
 > 模型只能调用你挂上去的工具。**不给它，比让它「不要用」可靠一万倍**——这也是最小权限在 Agent 里最直接的落地方式。
 
+<figure class="fig">
+<svg viewBox="0 0 760 290" class="dg" role="img" aria-label="图 2：身份来自模型参数与来自会话的两种做法对比">
+<text class="th" x="380" y="28" text-anchor="middle">身份从哪来，决定了能不能被越权</text>
+<text class="ts" x="24" y="86" dominant-baseline="middle">错误</text>
+<rect class="b4" x="90" y="62" width="200" height="44" rx="8"/>
+<text class="ts" x="190" y="80" text-anchor="middle" dominant-baseline="middle">模型给的参数里</text>
+<text class="ts" x="190" y="98" text-anchor="middle" dominant-baseline="middle">带着 userId</text>
+<line class="l" x1="290" y1="84" x2="308" y2="84" marker-end="url(#arr)"/>
+<rect class="b4" x="310" y="62" width="200" height="44" rx="8"/>
+<text class="ts" x="410" y="80" text-anchor="middle" dominant-baseline="middle">工具直接拿它去查</text>
+<text class="ts" x="410" y="98" text-anchor="middle" dominant-baseline="middle">查谁的都行</text>
+<text class="ta" x="640" y="86" text-anchor="middle">可以被诱导</text>
+<line class="ld" x1="24" y1="120" x2="736" y2="120"/>
+<text class="ts" x="24" y="166" dominant-baseline="middle">正确</text>
+<rect class="b2" x="90" y="142" width="200" height="44" rx="8"/>
+<text class="ts" x="190" y="160" text-anchor="middle" dominant-baseline="middle">会话里的登录身份</text>
+<text class="ts" x="190" y="178" text-anchor="middle" dominant-baseline="middle">模型完全碰不到</text>
+<line class="l" x1="290" y1="164" x2="308" y2="164" marker-end="url(#arr)"/>
+<rect class="b2" x="310" y="142" width="200" height="44" rx="8"/>
+<text class="ts" x="410" y="160" text-anchor="middle" dominant-baseline="middle">工具只用会话身份</text>
+<text class="ts" x="410" y="178" text-anchor="middle" dominant-baseline="middle">模型的参数只做筛选</text>
+<text class="ta" x="640" y="166" text-anchor="middle">诱导也没用</text>
+<text class="ta" x="380" y="222" text-anchor="middle">只要 userId 能从提示里来，提示注入就一定能越权</text>
+<rect class="bg" x="40" y="236" width="680" height="46" rx="9"/>
+<text class="ts" x="380" y="254" text-anchor="middle" dominant-baseline="middle">规则很短：模型可以决定查什么，不能决定以谁的身份查</text>
+<text class="ts" x="380" y="274" text-anchor="middle" dominant-baseline="middle">落到代码上，就是工具签名里压根不该有 userId 这个入参</text>
+</svg>
+<figcaption>图 2：这一条做到了，前面那些防注入的努力才有意义</figcaption>
+</figure>
+
 ## 四、数据边界：能读、能带出、留多久
 
 安全事件里最难收场的往往是数据泄漏，而不是被改坏。建库建表时就要回答四个问题：

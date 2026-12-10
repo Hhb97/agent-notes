@@ -73,6 +73,29 @@ summary: 把日志、指标、链路三支柱落到 Agent 场景：以 run_id �
 > [!WARNING] 成本突增通常是行为异常
 > 账单突然上涨，先看轮次分布、工具调用次数与多智能体委派链，而不是先怀疑单价，见 [可靠性、成本与评测门禁](#/deep/reliability-eval)。
 
+<figure class="fig">
+<svg viewBox="0 0 760 266" class="dg" role="img" aria-label="图 2：一次运行的 token 消耗按来源拆分">
+<text class="th" x="380" y="28" text-anchor="middle">一次 run 的 token 花在哪，要能拆开</text>
+<rect class="b1" x="60" y="66" width="64" height="42" rx="5"/>
+<text class="ts" x="92" y="87" text-anchor="middle" dominant-baseline="middle">1200</text>
+<rect class="b4" x="124" y="66" width="288" height="42" rx="5"/>
+<text class="ts" x="268" y="87" text-anchor="middle" dominant-baseline="middle">检索片段 5400</text>
+<rect class="b3" x="412" y="66" width="192" height="42" rx="5"/>
+<text class="ts" x="508" y="87" text-anchor="middle" dominant-baseline="middle">历史 3600</text>
+<rect class="b" x="604" y="66" width="11" height="42" rx="3"/>
+<rect class="b2" x="615" y="66" width="85" height="42" rx="5"/>
+<text class="ts" x="657" y="87" text-anchor="middle" dominant-baseline="middle">输出 1600</text>
+<text class="ts" x="380" y="128" text-anchor="middle">检索片段占了四成半，而其中大半没被用到</text>
+<text class="ta" x="380" y="160" text-anchor="middle">没有这张拆分，优化成本只能靠猜哪里贵</text>
+<rect class="bg" x="40" y="176" width="680" height="82" rx="9"/>
+<text class="ts" x="380" y="194" text-anchor="middle">要埋的字段：每一段的 token 数、模型名、是否命中缓存</text>
+<text class="ts" x="380" y="214" text-anchor="middle">按 run、按用户、按租户三个维度都要能聚合</text>
+<text class="ts" x="380" y="234" text-anchor="middle">否则「这个月花了多少」只有一个总数，没法往下追</text>
+<text class="ts" x="380" y="252" text-anchor="middle">归因做不了，降本就只剩「整体换小模型」这一招</text>
+</svg>
+<figcaption>图 2：最左边那条窄的是系统提示，最宽的那条才是该优化的</figcaption>
+</figure>
+
 ## 五、脱敏与保留
 
 | 风险 | 处理 |

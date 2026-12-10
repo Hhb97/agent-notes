@@ -55,6 +55,26 @@ assert "已发货" in result
 > [!TIP] 断言「过程」而不只是「答案」
 > Agent 常见回归是「答案碰巧对了，但调错工具 / 多调了三轮」。断言工具选择、调用次数与回填消息，才能守住行为，见 [核心循环与工具调用](#/basic/loop)。
 
+<figure class="fig">
+<svg viewBox="0 0 760 282" class="dg" role="img" aria-label="图 2：让测试可重复的三种手段及其取舍">
+<text class="th" x="380" y="28" text-anchor="middle">让测试可重复的三种办法，强度递增</text>
+<rect class="b3" x="40" y="62" width="190" height="38" rx="8"/>
+<text class="ts" x="135" y="81" text-anchor="middle" dominant-baseline="middle">temperature 调 0</text>
+<text class="ta" x="250" y="86">便宜，但只在同一个模型版本内稳</text>
+<rect class="b2" x="40" y="108" width="190" height="38" rx="8"/>
+<text class="ts" x="135" y="127" text-anchor="middle" dominant-baseline="middle">录制并回放响应</text>
+<text class="ta" x="250" y="132">完全可重复，但要定期重录</text>
+<rect class="b1" x="40" y="154" width="190" height="38" rx="8"/>
+<text class="ts" x="135" y="173" text-anchor="middle" dominant-baseline="middle">换成假模型</text>
+<text class="ta" x="250" y="178">最快最稳，但测不到真实行为</text>
+<text class="ta" x="380" y="214" text-anchor="middle">三种都要用：单测用假模型，集成测用回放，冒烟才打真模型</text>
+<rect class="bg" x="40" y="228" width="680" height="46" rx="9"/>
+<text class="ts" x="380" y="246" text-anchor="middle" dominant-baseline="middle">全打真模型的测试，会慢、会贵，而且今天过了明天挂</text>
+<text class="ts" x="380" y="266" text-anchor="middle" dominant-baseline="middle">全用假模型的测试，跑得飞快，但挡不住任何真实问题</text>
+</svg>
+<figcaption>图 2：三种手段对应金字塔的三层，不是三选一</figcaption>
+</figure>
+
 ## 三、用例集设计
 
 | 类型 | 例子 | 检查 |

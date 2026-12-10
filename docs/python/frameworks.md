@@ -103,6 +103,29 @@ result = await Runner.run(agent, "订单 A-1001 到哪了？")
 - **都替代不了评测**：要有固定用例，检查答案、工具选择与安全边界。
 - **别在一个服务里混用两套 Agent 框架**：状态、追踪、错误处理各不相同，排查成本翻倍。
 
+<figure class="fig">
+<svg viewBox="0 0 760 286" class="dg" role="img" aria-label="图 2：换任何框架都不会消失的四件事">
+<text class="th" x="380" y="28" text-anchor="middle">换哪个框架都不会消失的四件事</text>
+<rect class="bg" x="40" y="56" width="330" height="60" rx="10"/>
+<text class="ts" x="205" y="78" text-anchor="middle">工具实现与权限校验</text>
+<text class="ts" x="205" y="98" text-anchor="middle">框架只负责把它暴露给模型</text>
+<rect class="bg" x="390" y="56" width="330" height="60" rx="10"/>
+<text class="ts" x="555" y="78" text-anchor="middle">提示词的质量</text>
+<text class="ts" x="555" y="98" text-anchor="middle">没有框架能替你写清楚需求</text>
+<rect class="bg" x="40" y="126" width="330" height="60" rx="10"/>
+<text class="ts" x="205" y="148" text-anchor="middle">评测集与回归</text>
+<text class="ts" x="205" y="168" text-anchor="middle">没有它，改任何东西都是赌</text>
+<rect class="bg" x="390" y="126" width="330" height="60" rx="10"/>
+<text class="ts" x="555" y="148" text-anchor="middle">成本与延迟预算</text>
+<text class="ts" x="555" y="168" text-anchor="middle">框架不会替你决定调几次模型</text>
+<text class="ta" x="380" y="218" text-anchor="middle">选框架能省样板代码，省不掉上面这四件</text>
+<rect class="bg" x="40" y="232" width="680" height="46" rx="9"/>
+<text class="ts" x="380" y="250" text-anchor="middle" dominant-baseline="middle">所以「换个框架试试」很少能解决效果问题</text>
+<text class="ts" x="380" y="270" text-anchor="middle" dominant-baseline="middle">框架换了，这四件还是原样，问题自然也原样</text>
+</svg>
+<figcaption>图 2：框架之间的差别，都在这四件之外</figcaption>
+</figure>
+
 ## 深化：按约束选，不按热度选
 
 三个轻量框架的取向不同：

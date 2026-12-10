@@ -81,6 +81,26 @@ summary: 讲清 embedding 与向量库的实际职责：语义向量与相似度
 
 **一致性三条**：① 写入与查询用同一个 embedding 模型；② 换模型必须全量重建；③ 文档修订要按 `doc_id` 更新而非只追加，见 [文档解析与切分策略](#/knowledge/document-pipeline)。
 
+<figure class="fig">
+<svg viewBox="0 0 760 282" class="dg" role="img" aria-label="图 2：纯向量检索查不到的三类内容">
+<text class="th" x="380" y="28" text-anchor="middle">纯向量检索查不到的三类东西</text>
+<rect class="b4" x="40" y="62" width="170" height="38" rx="8"/>
+<text class="ts" x="125" y="81" text-anchor="middle" dominant-baseline="middle">精确标识</text>
+<text class="ta" x="230" y="86">订单号、型号，语义上它们都差不多</text>
+<rect class="b4" x="40" y="108" width="170" height="38" rx="8"/>
+<text class="ts" x="125" y="127" text-anchor="middle" dominant-baseline="middle">否定表达</text>
+<text class="ta" x="230" y="132">「不含糖」和「含糖」的向量非常接近</text>
+<rect class="b4" x="40" y="154" width="170" height="38" rx="8"/>
+<text class="ts" x="125" y="173" text-anchor="middle" dominant-baseline="middle">罕见专名</text>
+<text class="ta" x="230" y="178">模型没见过的内部缩写，编码出来是噪声</text>
+<text class="ta" x="380" y="214" text-anchor="middle">所以生产检索基本都是混合的：向量召回加关键词召回</text>
+<rect class="bg" x="40" y="228" width="680" height="46" rx="9"/>
+<text class="ts" x="380" y="246" text-anchor="middle" dominant-baseline="middle">两路各召回一批，再用一个重排模型合并，是最常见的组合</text>
+<text class="ts" x="380" y="266" text-anchor="middle" dominant-baseline="middle">只上向量库就宣布做了 RAG，最常栽在上面这三类查询上</text>
+</svg>
+<figcaption>图 2：这三类的共同点是「字面比语义更重要」</figcaption>
+</figure>
+
 ## 深化：参数不是越大越好
 
 向量检索的效果由一整条链路决定，单点调参收益有限：
